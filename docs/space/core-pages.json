@@ -1,0 +1,14 @@
+{
+  "description": "High-value entry pages to attach individually in a GitHub Copilot Space if your client drops folder-level repository sources.",
+  "pages": [
+    "wiki/index.md",
+    "wiki/log.md",
+    "wiki/organization/strategy.md",
+    "wiki/organization/operating-model.md",
+    "wiki/policies/source-authority.md",
+    "wiki/domains/index.md",
+    "wiki/products/index.md",
+    "wiki/teams/index.md",
+    "wiki/people/index.md"
+  ]
+}

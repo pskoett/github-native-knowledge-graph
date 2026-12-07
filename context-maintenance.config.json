@@ -1,0 +1,19 @@
+{
+  "site": {
+    "eyebrow": "Shared Context",
+    "title": "Northstar Knowledge Graph",
+    "description": "Interactive organizational knowledge graph generated from versioned Markdown shared context.",
+    "repository": ""
+  },
+  "contextDecay": {
+    "reviewDays": {
+      "volatile": 30,
+      "standard": 90,
+      "stable": 365
+    },
+    "exemptPaths": [
+      "wiki/index.md",
+      "wiki/log.md"
+    ]
+  }
+}

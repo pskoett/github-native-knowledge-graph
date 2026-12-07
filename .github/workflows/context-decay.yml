@@ -1,0 +1,35 @@
+name: Context evidence review
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install and build
+        run: npm ci
+      - name: Report evidence review
+        run: |
+          node dist/src/cli.js context:decay --json > context-decay-report.json
+          node dist/src/cli.js context:decay >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve review report
+        uses: actions/upload-artifact@v4
+        with:
+          name: context-decay-report
+          path: context-decay-report.json
+          if-no-files-found: error
+      - name: Reject invalid metadata
+        run: node dist/src/cli.js context:decay --check

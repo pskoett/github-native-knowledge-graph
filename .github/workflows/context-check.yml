@@ -1,0 +1,63 @@
+name: Context check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Enforce inbox-only boundary on intake branches
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'context-intake/')
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          CHANGED=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            case "$file" in
+              inbox/issues/*) ;;
+              *)
+                echo "::error::Intake branch modified disallowed path: $file"
+                exit 1
+                ;;
+            esac
+          done <<< "$CHANGED"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix web
+
+      - name: Lint wiki graph
+        run: npm run lint
+
+      - name: Validate context evals
+        run: npm run context:eval -- --check
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Verify GitHub Pages static build
+        env:
+          VITE_STATIC_MODE: 'true'
+          VITE_GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npm run build:pages

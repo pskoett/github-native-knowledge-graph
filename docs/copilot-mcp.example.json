@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "headers": {
+        "Authorization": "Basic ${COPILOT_MCP_ATLASSIAN_BASIC_AUTH}"
+      },
+      "tools": [
+        "atlassianUserInfo",
+        "getAccessibleAtlassianResources",
+        "getJiraIssue",
+        "searchJiraIssuesUsingJql",
+        "searchConfluence",
+        "getConfluenceContent"
+      ]
+    },
+    "dx": {
+      "type": "http",
+      "url": "https://ai.getdx.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${COPILOT_MCP_DX_API_TOKEN}"
+      },
+      "tools": [
+        "listEntities",
+        "getEntityDetails",
+        "listScorecards",
+        "getScorecardInfo",
+        "listInitiatives",
+        "getInitiativeDetails",
+        "listTeams",
+        "getTeamDetails",
+        "queryData"
+      ]
+    }
+  }
+}

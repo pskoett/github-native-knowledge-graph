@@ -1,0 +1,21 @@
+name: Copilot authentication smoke test
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  authentication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify COPILOT_API_KEY without an agent
+        env:
+          TOKEN: ${{ secrets.COPILOT_API_KEY }}
+        run: node .github/scripts/context-auth-smoke.mjs

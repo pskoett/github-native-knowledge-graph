@@ -1,0 +1,38 @@
+{
+  "name": "github-native-knowledge-graph",
+  "version": "0.1.0",
+  "description": "GitHub-native knowledge graph: Markdown + wikilinks in Git, visual explorer on GitHub Pages, Copilot Space Q&A, and GitHub Agentic Workflows.",
+  "type": "module",
+  "bin": {
+    "knowledge-graph": "./dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:web": "npm run build --prefix web",
+    "build:all": "npm run build && npm run build:web",
+    "export:pages": "node ./dist/src/static-export.js --out ./web/dist",
+    "build:pages": "npm run build && VITE_STATIC_MODE=true npm run build:web && npm run export:pages",
+    "dev:web": "npm run build && node ./dist/src/static-export.js --out ./web/public && VITE_STATIC_MODE=true npm run dev --prefix web",
+    "preview:pages": "npm run build:pages && npm run preview --prefix web",
+    "prepare": "npm run build",
+    "init": "tsx ./src/cli.ts init",
+    "index": "tsx ./src/cli.ts index",
+    "lint": "tsx ./src/cli.ts lint",
+    "summary": "tsx ./src/cli.ts summary",
+    "query": "tsx ./src/cli.ts query",
+    "context:decay": "tsx ./src/cli.ts context:decay",
+    "context:eval": "tsx ./src/cli.ts context:eval",
+    "test": "tsx --test ./test/*.test.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": "^24.22.1"
+  }
+}

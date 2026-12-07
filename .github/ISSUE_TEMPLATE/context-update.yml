@@ -1,0 +1,26 @@
+name: Suggest context update
+description: Propose a factual addition, correction, or ownership update for the shared-context knowledge graph.
+title: "Context update: "
+labels: ["context-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an update to `wiki/`. Automated intake will stage valid context updates into `inbox/issues/` for source-backed review.
+  - type: input
+    id: target_page
+    attributes:
+      label: Target wiki page (optional)
+      placeholder: "wiki/teams/checkout-team/index.md"
+  - type: textarea
+    id: update_details
+    attributes:
+      label: What changed or should be added?
+      description: Describe the factual change clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: source_links
+    attributes:
+      label: Authoritative source links (optional)
+      description: Link any Jira issue, Confluence page, document, or catalog record that supports this update.
