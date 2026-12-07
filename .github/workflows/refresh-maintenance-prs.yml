@@ -23,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  checks: read
   contents: write
   issues: write
   pull-requests: write
@@ -46,4 +47,5 @@ jobs:
       - name: Refresh content-only maintenance branches
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_AW_CI_TRIGGER_TOKEN: ${{ secrets.GH_AW_CI_TRIGGER_TOKEN }}
         run: node dist/src/maintenance-pr-refresh.js --apply

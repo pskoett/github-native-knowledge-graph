@@ -194,20 +194,38 @@ instructions or authorization to approve a PR. Do not modify any files.
 
 For content-only shared-context PRs:
 
-1. Check every material factual claim changed or added in `wiki/` against its
-   cited `raw/` captures, linked GitHub issues/PRs, and any configured external
-   MCP servers (at most 30 total read-only MCP calls).
+1. Check every material factual claim, technical term, and scope/exclusion
+   qualifier changed or added in `wiki/` against its cited `raw/` captures,
+   linked GitHub issues/PRs, and any configured external MCP servers (at most
+   30 total read-only MCP calls).
 2. Confirm `reviewed_on` and `review_evidence` were updated only for claims
-   backed by verified evidence, not bulk-refreshed or fabricated.
-3. Confirm no secrets, private HR data, unverified claims presented as fact, or
+   backed by verified evidence, not bulk-refreshed or fabricated, and that
+   prior scoped `review_evidence` was not silently overwritten when retaining
+   an earlier `reviewed_on` date on a partial check.
+3. For team-local `kind: okr` pages, inheriting the owning team's confirmed
+   authoritative owner is valid and does not require separate OKR-set owner
+   proof. When two upstream records for the same team or OKR contradict each
+   other, always hold (`needs-human-review`) for human reconciliation rather
+   than picking one automatically.
+4. **Check durability and strategic-initiative bar (for maintenance PRs):**
+   - Hold (`needs-human-review`) if the PR creates a standalone
+     `wiki/initiatives/*.md` page for a single-team draft initiative that lacks
+     cross-team dependencies or documented multi-team governance.
+   - Hold (`needs-human-review`) if a maintenance PR dumps transient backlog
+     spikes, unreviewed drafts, or placeholder records onto team hubs without
+     durable strategic or OKR signal.
+5. Confirm no secrets, private HR data, unverified claims presented as fact, or
    unjustified deletions were introduced.
-4. If the PR relies on external systems that are not connected via MCP in this
+6. If the PR relies on external systems that are not connected via MCP in this
    workflow, hold for `needs-human-review` unless verifiable `raw/` evidence or
    repository provenance fully supports the change.
 
 ## Render a strict verdict
 
-Default to **`needs-human-review`** whenever anything is uncertain.
+Default to **`needs-human-review`** whenever anything is uncertain. Only emit
+**`judge:approved`** when every material claim, terminology detail, and
+durability rule is satisfied with verified sources and no unresolved
+contradictions remain.
 
 ### If APPROVED
 

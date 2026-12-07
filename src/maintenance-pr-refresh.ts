@@ -71,10 +71,18 @@ export function mergeMaintenanceLog(baseText: string, headText: string, mainText
     + ordered.map(([, block]) => block).join('');
 }
 
-function git(root: string, args: string[]): string {
+function git(root: string, args: string[], env?: NodeJS.ProcessEnv): string {
   return execFileSync('git', ['-c', 'core.hooksPath=/dev/null', ...args], {
-    cwd: root, encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024
+    cwd: root, encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024,
+    ...(env ? { env } : {})
   });
+}
+
+export function resolvePushToken(env: NodeJS.ProcessEnv): { token: string | undefined; isCiTriggerToken: boolean } {
+  const triggerToken = env.GH_AW_CI_TRIGGER_TOKEN?.trim();
+  if (triggerToken) return { token: triggerToken, isCiTriggerToken: true };
+  const fallback = env.GH_TOKEN?.trim();
+  return { token: fallback || undefined, isCiTriggerToken: false };
 }
 
 export type AutomatedPullKind = 'maintenance' | 'intake';
@@ -177,7 +185,7 @@ export type IssueCommentSummary = {
 export function parseJudgeVerdict(comments: readonly IssueCommentSummary[], headSha: string): JudgeVerdict {
   if (!/^[0-9a-f]{40}$/i.test(headSha)) return null;
   let verdict: JudgeVerdict = null;
-  const pattern = /Judge verdict:\s*`?(approved|needs-human-review)`?\s*\|\s*head_sha:\s*`?([0-9a-f]{40})`?/i;
+  const pattern = /Judge verdict:\s*`?(approved|needs-human-review)`?\s*\\?\|\s*head\\?_sha:\s*`?([0-9a-f]{40})`?/i;
   for (const comment of comments) {
     if ((comment.user?.login ?? '').toLowerCase() !== 'github-actions[bot]') continue;
     const match = (comment.body ?? '').match(pattern);
@@ -302,9 +310,10 @@ function tryMergeJudgeApprovedPull(repo: string, pr: Pull): boolean {
 
   const checks = api<{ check_runs: CheckRunSummary[] }>(repo, `commits/${pr.head.sha}/check-runs?per_page=100`);
   const validateRun = checks.check_runs.find(run => run.name === 'validate' && run.status === 'completed' && run.conclusion === 'success');
+  const evidenceRun = checks.check_runs.find(run => run.name === 'evidence-review' && run.status === 'completed' && run.conclusion === 'success');
   const hasFailure = checks.check_runs.some(run => run.status === 'completed' && ['failure', 'timed_out', 'cancelled', 'action_required'].includes(run.conclusion ?? ''));
   const hasPending = checks.check_runs.some(run => run.status !== 'completed');
-  if (!validateRun || hasFailure || hasPending) {
+  if (!validateRun || !evidenceRun || hasFailure || hasPending) {
     console.log(`#${pr.number}: waiting for checks before judge-approved merge`);
     return false;
   }
@@ -360,6 +369,7 @@ export async function refreshMaintenancePulls(repo: string, apply: boolean): Pro
     .filter((item): item is { pr: Pull; kind: AutomatedPullKind } => item.kind !== null);
   if (prs.length === 100 || eligible.length > 10) throw new Error('Refresh batch exceeds bounded capacity');
   let complete = true;
+  const refreshed = new Set<number>();
   for (const { pr, kind } of eligible) {
     const root = mkdtempSync(join(tmpdir(), 'kg-maintenance-refresh-'));
     try {
@@ -405,12 +415,19 @@ export async function refreshMaintenancePulls(repo: string, apply: boolean): Pro
         || live.head.ref !== pr.head.ref || liveMain.object.sha !== main) throw new Error('Base or PR changed; refresh deferred');
       git(root, ['commit', '--quiet', '-m', `Refresh automated ${kind} proposal against main`,
         '-m', 'Preserve checked context and combine only additive wiki log entries.']);
-      git(root, ['push', '--quiet', 'origin', `HEAD:refs/heads/${pr.head.ref}`]);
+      const pushAuth = resolvePushToken(process.env);
+      const pushEnv = pushAuth.token ? { ...process.env, GH_TOKEN: pushAuth.token } : undefined;
+      git(root, ['push', '--quiet', 'origin', `HEAD:refs/heads/${pr.head.ref}`], pushEnv);
+      refreshed.add(pr.number);
       const newHead = git(root, ['rev-parse', 'HEAD']).trim();
-      console.log(`#${pr.number} (${kind}): refreshed; validators dispatched`);
-      ensureValidationRuns(repo, pr.head.ref, newHead);
-      if (kind === 'maintenance') {
-        ensureJudgeRun(repo, pr.number, newHead);
+      if (pushAuth.isCiTriggerToken) {
+        console.log(`#${pr.number} (${kind}): refreshed with CI trigger token; pull_request checks triggered`);
+      } else {
+        console.log(`#${pr.number} (${kind}): refreshed; validators dispatched`);
+        ensureValidationRuns(repo, pr.head.ref, newHead);
+        if (kind === 'maintenance') {
+          ensureJudgeRun(repo, pr.number, newHead);
+        }
       }
     } catch (error) {
       const message = error instanceof Error ? error.message.split('\n')[0] : 'Refresh failed';
@@ -426,6 +443,7 @@ export async function refreshMaintenancePulls(repo: string, apply: boolean): Pro
   }
   if (apply) {
     for (const pr of prs) {
+      if (refreshed.has(pr.number)) continue;
       try {
         tryMergeJudgeApprovedPull(repo, pr);
       } catch (error) {

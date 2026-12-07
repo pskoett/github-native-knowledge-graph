@@ -130,15 +130,33 @@ modify code, workflows, `AGENTS.md`, or unrelated files.
    - If evidence is missing or requires an external system that is not
      connected: record `status: "changes-requested"` in `triage.json` and note
      the exact missing evidence in `triage.md` without editing `wiki/`.
-4. **Review overdue `wiki/` pages:**
+4. **Apply the durability bar before editing `wiki/`:**
+   - Skip transient backlog churn: do not add unreviewed draft proposals,
+     placeholder records, or single-team early drafts to team hubs or
+     `wiki/initiatives/`.
+   - Create standalone `wiki/initiatives/*.md` pages only for multi-team or
+     cross-domain priorities with explicit cross-team dependencies or
+     documented multi-team governance.
+   - Consolidate updates in place rather than stacking repetitive dated dumps
+     onto the same page.
+   - For team-local `kind: okr` pages, inherit the owning team's confirmed
+     authoritative owner when present rather than leaving `owner: unknown`.
+   - When two authoritative upstream records contradict each other, preserve
+     both definitions and flag the PR for human reconciliation rather than
+     choosing one automatically.
+5. **Review overdue `wiki/` pages:**
    - Check overdue pages reported by `context:decay`.
    - Only update `reviewed_on`, `review_evidence`, and `review_by` when you
-     verified the claim against an authoritative source in this run. Never
-     bulk-refresh dates or invent owners.
-5. **If nothing verified can be updated in this run:**
+     substantively verified the page's material claims against an authoritative
+     source in this run. Never bulk-refresh dates or invent owners.
+   - On a partial check where you retain an earlier `reviewed_on` date, keep
+     the existing `review_evidence` for that date intact and record the scoped
+     follow-up in `sources:` and the page body instead of overwriting
+     `review_evidence`.
+6. **If nothing verified can be updated in this run:**
    - Leave the working tree clean and finish with `noop` summarizing what was
      checked and what remains blocked on external verification.
-6. **Before opening a PR (branch `maintenance/<UTC-YYYY-MM-DD>`):**
+7. **Before opening a PR (branch `maintenance/<UTC-YYYY-MM-DD>`):**
    - Run `node dist/src/cli.js lint` and `node dist/src/cli.js context:decay --check`.
    - Confirm only allowed files (`wiki/**`, `raw/context-maintenance/**`,
      `inbox/issues/*/triage.*`, `docs/context-maintenance-reports/*.json`,

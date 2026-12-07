@@ -25,4 +25,5 @@ Configured in `context-maintenance.config.json`:
 1. Run `npm run context:decay` to inspect `fresh`, `due`, `untracked`, and `invalid` counts.
 2. Run `npm run context:decay -- --check` in CI to reject malformed dates or unsafe paths (overdue pages are reported as audit findings, not build failures).
 3. Never bump `reviewed_on` or `review_by` merely because a file was formatted, re-indexed, or touched in CI.
-4. Age alone never authorizes deleting a page. Verify against the upstream system of record, then retain, revise, or explicitly retire with provenance.
+4. On a partial check that retains an earlier `reviewed_on` date, keep the existing `review_evidence` paired with that date intact and record the newly verified subset in `sources:` and the page body instead of overwriting `review_evidence`.
+5. Age alone never authorizes deleting a page. Verify against the upstream system of record, then retain, revise, or explicitly retire with provenance.

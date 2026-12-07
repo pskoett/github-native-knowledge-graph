@@ -52,11 +52,12 @@ Then:
 2. **Settings -> Actions -> General -> Workflow permissions:** Select **Read and write permissions** and check **Allow GitHub Actions to create and approve pull requests**.
 3. **Settings -> Rules -> Rulesets (recommended):** Protect `main` and require the `validate` check (from `context-check.yml`) and `evidence-review` check (from `context-decay.yml`).
 
-### 2. Add `COPILOT_API_KEY`
+### 2. Add `COPILOT_API_KEY` (and optional `GH_AW_CI_TRIGGER_TOKEN`)
 
 1. Create a fine-grained Personal Access Token (PAT) with **Account permissions -> Copilot Requests (Read-only)** (or use your organization's approved Copilot token).
 2. Add it as a repository secret named `COPILOT_API_KEY` under **Settings -> Secrets and variables -> Actions**.
-3. Run **Actions -> Copilot authentication smoke test** (`context-auth-smoke.yml`) to verify the token.
+3. *(Optional, recommended if you enforce required PR checks on `main`)* Add a fine-grained PAT with **Contents: Read and write** on this repository as `GH_AW_CI_TRIGGER_TOKEN`. `refresh-maintenance-prs.yml` uses it only for pushing refreshed maintenance branches so GitHub triggers native `pull_request` checks (`validate`, `evidence-review`, and `pr-context-judge`) cleanly without hitting `GITHUB_TOKEN` push restrictions. If omitted, it falls back to `GH_TOKEN` + `workflow_dispatch`.
+4. Run **Actions -> Copilot authentication smoke test** (`context-auth-smoke.yml`) to verify `COPILOT_API_KEY`.
 
 ### 3. Workflows included out of the box
 
