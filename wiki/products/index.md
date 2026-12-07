@@ -14,7 +14,7 @@ sources:
 
 # Products
 
-Catalog products owned by Northstar product teams:
+Catalog products owned by Example Org product teams:
 
-- [[products/northstar-web/index|Northstar Web]] (Customer Experience)
+- [[products/customer-web/index|Customer Web]] (Customer Experience)
 - [[products/developer-portal/index|Developer Portal]] (Platform)

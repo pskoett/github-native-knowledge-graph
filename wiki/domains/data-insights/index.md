@@ -17,9 +17,9 @@ sources:
 
 # Data & Insights Domain
 
-Data & Insights maintains Northstar's shared analytics pipelines and activation metric definitions.
+Data & Insights maintains Example Org's shared analytics pipelines and activation metric definitions.
 
 ## Known Evidence Gaps
 
-- **Domain strategy:** No authoritative 2027-2028 domain strategy artifact has been published yet. Do not infer domain strategy from [[organization/strategy|Northstar Strategy 2028]].
+- **Domain strategy:** No authoritative 2027-2028 domain strategy artifact has been published yet. Do not infer domain strategy from [[organization/strategy|Example Org Strategy 2028]].
 - **Product Lead owner:** Pending confirmation in the upstream team catalog.

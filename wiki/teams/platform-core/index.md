@@ -26,7 +26,7 @@ related_to:
 
 # Platform Core
 
-Platform Core owns Northstar's shared authentication, deployment paved roads, and [[products/developer-portal/index|Developer Portal]].
+Platform Core owns Example Org's shared authentication, deployment paved roads, and [[products/developer-portal/index|Developer Portal]].
 
 ## Quick Navigation
 

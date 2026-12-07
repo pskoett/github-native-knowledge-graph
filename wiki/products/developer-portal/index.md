@@ -24,7 +24,7 @@ roadmaps:
 
 # Developer Portal
 
-Developer Portal is Northstar's internal platform portal for service templates, SSO provisioning, and deployment health.
+Developer Portal is Example Org's internal platform portal for service templates, SSO provisioning, and deployment health.
 
 ## Connected Artifacts
 

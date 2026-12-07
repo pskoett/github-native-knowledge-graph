@@ -15,7 +15,7 @@ sources:
 related_to:
   - domain_strategy_customer-experience
   - team_checkout-team
-  - product_northstar-web
+  - product_customer-web
   - person_alex-rivera
 ---
 
@@ -28,4 +28,4 @@ Customer Experience owns customer-facing acquisition, onboarding, and workspace 
 - **Product Lead:** [[people/alex-rivera/index|Alex Rivera]]
 - **Strategy:** [[domains/customer-experience/strategy|Customer Experience Domain Strategy]]
 - **Teams:** [[teams/checkout-team/index|Checkout Team]]
-- **Products:** [[products/northstar-web/index|Northstar Web]]
+- **Products:** [[products/customer-web/index|Customer Web]]

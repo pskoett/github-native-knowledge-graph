@@ -1,7 +1,7 @@
 ---
-id: product_northstar-web
+id: product_customer-web
 kind: product_context
-title: Northstar Web
+title: Customer Web
 scope: product
 status: active
 owner: Alex Rivera
@@ -17,18 +17,18 @@ domains:
 teams:
   - team_checkout-team
 okrs:
-  - okr_northstar-web-c3-2026
+  - okr_customer-web-c3-2026
 roadmaps:
-  - roadmap_northstar-web
+  - roadmap_customer-web
 ---
 
-# Northstar Web
+# Customer Web
 
-Northstar Web is the primary customer-facing web application for workspace creation, team collaboration, and self-serve billing.
+Customer Web is the primary customer-facing web application for workspace creation, team collaboration, and self-serve billing.
 
 ## Connected Artifacts
 
 - **Domain:** [[domains/customer-experience/index|Customer Experience]]
 - **Owning team:** [[teams/checkout-team/index|Checkout Team]]
-- **Current OKR:** [[products/northstar-web/okr|Northstar Web C3 2026 OKRs]]
-- **Roadmap:** [[products/northstar-web/roadmap|Northstar Web Roadmap]]
+- **Current OKR:** [[products/customer-web/okr|Customer Web C3 2026 OKRs]]
+- **Roadmap:** [[products/customer-web/roadmap|Customer Web Roadmap]]

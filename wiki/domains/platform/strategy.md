@@ -15,12 +15,12 @@ sources:
 domains:
   - domain_platform
 supports_goal:
-  - organization_strategy_northstar-2028
+  - organization_strategy_example-org-2028
 ---
 
 # Platform Domain Strategy
 
-Enable every Northstar product team to ship safely in under an hour by offering standardized authentication, CI/CD templates, and internal developer portals.
+Enable every Example Org product team to ship safely in under an hour by offering standardized authentication, CI/CD templates, and internal developer portals.
 
 ## Strategic Focus
 

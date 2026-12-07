@@ -12,4 +12,4 @@ Cases are permanent, reviewed inputs. Weekly runs never rewrite expected IDs or 
 | cross-team-initiative | Multi-team dependency grounding | Kind-free search returns Unified Onboarding 2026; answer connects both teams, products, and the overdue assumption |
 
 Run locally with `npm run context:eval` (or `npm run context:eval -- --check` to enforce structural health and retrieval).
-Replace these example cases when you reset the example Northstar wiki to your own organization.
+Replace these starter cases when you reset the Example Org wiki to your own organization.

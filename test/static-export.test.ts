@@ -20,7 +20,7 @@ test('exportStaticGraphData writes graph.json, site.json, per-page JSONs, and .n
       title: string;
     };
     assert.equal(site.eyebrow, 'Shared Context');
-    assert.equal(site.title, 'Northstar Knowledge Graph');
+    assert.equal(site.title, 'Example Org Knowledge Graph');
 
     const pageFile = join(outDir, 'data/pages', `${encodeStaticPageId('team_checkout-team')}.json`);
     assert.equal(existsSync(pageFile), true);

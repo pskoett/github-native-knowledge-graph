@@ -8,7 +8,7 @@ A GitHub-native template for shared organizational context, using **zero externa
 - **Automated intake & maintenance:** **GitHub Agentic Workflows (`gh aw`)** for GitHub Issue intake, PR source judging, scheduled maintenance, and weekly health/usefulness evaluations.
 - **Optional external MCP connectors:** Copy-paste presets (`docs/mcp-presets/`) for Atlassian (Jira/Confluence), Slack, and DX so Copilot and `gh aw` can verify claims against your live systems of record.
 
-Ships with a complete fictional example organization (**Northstar**) so the graph UI, CLI, decay scanner, evals, and Copilot Space work immediately on day one.
+Ships with a complete fictional **Example Org** graph so the GitHub Pages UI, CLI, decay scanner, evals, and Copilot Space work immediately on day one.
 
 ## Quickstart (3 Tiers)
 
@@ -20,7 +20,7 @@ Ships with a complete fictional example organization (**Northstar**) so the grap
 4. **Customize branding & reset example data (when ready):**
    - Update `site.title` and `site.eyebrow` in [`context-maintenance.config.json`](context-maintenance.config.json).
    - Update the **Organization Source Hierarchy** in [`AGENTS.md`](AGENTS.md).
-   - Replace the fictional Northstar pages with blank starter templates:
+   - Replace the Example Org starter pages with blank templates:
      ```bash
      npm install
      npm run init -- --reset

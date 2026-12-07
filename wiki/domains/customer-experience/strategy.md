@@ -15,14 +15,14 @@ sources:
 domains:
   - domain_customer-experience
 supports_goal:
-  - organization_strategy_northstar-2028
+  - organization_strategy_example-org-2028
 assumptions:
   - assumption_self-serve-onboarding
 ---
 
 # Customer Experience Domain Strategy
 
-Make [[products/northstar-web/index|Northstar Web]] fully self-serve from signup to first shared workspace for teams under 50 seats.
+Make [[products/customer-web/index|Customer Web]] fully self-serve from signup to first shared workspace for teams under 50 seats.
 
 ## Strategic Focus
 

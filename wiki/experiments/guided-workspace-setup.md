@@ -15,7 +15,7 @@ sources:
 domains:
   - domain_customer-experience
 products:
-  - product_northstar-web
+  - product_customer-web
 assumptions:
   - assumption_self-serve-onboarding
 initiatives:
@@ -24,7 +24,7 @@ initiatives:
 
 # Guided Workspace Setup Experiment
 
-A 4-week cohort experiment comparing an interactive workspace setup checklist against the legacy blank dashboard inside [[products/northstar-web/index|Northstar Web]].
+A 4-week cohort experiment comparing an interactive workspace setup checklist against the legacy blank dashboard inside [[products/customer-web/index|Customer Web]].
 
 ## Target Signal
 

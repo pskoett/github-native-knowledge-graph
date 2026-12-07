@@ -21,7 +21,7 @@ related_to:
 
 # Platform Domain
 
-Platform provides paved-road infrastructure, authentication, deployment pipelines, and internal developer tooling across Northstar.
+Platform provides paved-road infrastructure, authentication, deployment pipelines, and internal developer tooling across Example Org.
 
 ## Ownership & Scope
 

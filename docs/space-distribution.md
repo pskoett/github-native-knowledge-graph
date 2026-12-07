@@ -27,7 +27,7 @@ On **github.com web chat**, an attached `wiki/` folder source is indexed and sea
 
 In **IDE agent mode** and some **desktop/MCP Space clients**, repository-folder sources may be omitted when reading a Space via MCP (leaving only Space instructions, individual GitHub file links, free-text notes, and issues/PRs).
 
-**Test this right after setup:** open the Space in your team's preferred client and ask a question answerable only from `wiki/` (for example, *"Which team owns Northstar Web?"*).
+**Test this right after setup:** open the Space in your team's preferred client and ask a question answerable only from `wiki/` (for example, *"Which team owns Customer Web?"*).
 
 - If it answers accurately with citations -> you are done.
 - If folder context is missing -> add the high-value entry pages listed in [`docs/space/core-pages.json`](space/core-pages.json) as individual GitHub file sources in the Space so a reliable baseline always loads across every client.

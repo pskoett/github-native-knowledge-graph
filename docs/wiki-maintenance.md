@@ -22,7 +22,7 @@ sources:
 domains:
   - domain_customer-experience
 products:
-  - product_northstar-web
+  - product_customer-web
 ---
 ```
 

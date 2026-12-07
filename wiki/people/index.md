@@ -14,7 +14,7 @@ sources:
 
 # People
 
-Key owners and product leads referenced across the Northstar graph:
+Key owners and product leads referenced across the Example Org graph:
 
 - [[people/alex-rivera/index|Alex Rivera]] - Product Lead, Customer Experience
 - [[people/sam-chen/index|Sam Chen]] - Product Lead, Platform

@@ -14,7 +14,7 @@
     },
     {
       "id": "strategy-to-delivery",
-      "question": "How does Northstar Strategy 2028 connect to domain strategy, OKRs, and roadmaps, and does routine maintenance need to be called strategic?",
+      "question": "How does Example Org Strategy 2028 connect to domain strategy, OKRs, and roadmaps, and does routine maintenance need to be called strategic?",
       "query": { "kind": "organization_strategy", "text": "Operating Model", "limit": 5 },
       "expectedIds": ["organization_operating-model"],
       "rubric": [
@@ -28,7 +28,7 @@
       "query": { "kind": "team", "text": "Checkout Team", "limit": 5 },
       "expectedIds": ["team_checkout-team"],
       "rubric": [
-        "Cite the Checkout Team page and link Customer Experience, Northstar Web, its C3 2026 OKRs, and its roadmap.",
+        "Cite the Checkout Team page and link Customer Experience, Customer Web, its C3 2026 OKRs, and its roadmap.",
         "Identify Alex Rivera as Product Lead using cited pages rather than assumptions."
       ]
     },
@@ -39,7 +39,7 @@
       "expectedIds": ["domain_data-insights"],
       "rubric": [
         "Report explicitly that no authoritative 2027-2028 domain strategy artifact is published yet and owner is unknown.",
-        "Do not infer domain strategy from Northstar Strategy 2028; note the gap as a verification follow-up."
+        "Do not infer domain strategy from Example Org Strategy 2028; note the gap as a verification follow-up."
       ]
     },
     {
@@ -48,7 +48,7 @@
       "query": { "text": "Unified Onboarding", "limit": 5 },
       "expectedIds": ["initiative_unified-onboarding-2026"],
       "rubric": [
-        "Name Checkout Team (Northstar Web) and Platform Core (Developer Portal) as collaborating teams and products.",
+        "Name Checkout Team (Customer Web) and Platform Core (Developer Portal) as collaborating teams and products.",
         "Cite the Self-Serve Onboarding Assumption and Guided Workspace Setup Experiment, noting the overdue review date on the assumption."
       ]
     }

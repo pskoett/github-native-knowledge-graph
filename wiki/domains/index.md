@@ -14,7 +14,7 @@ sources:
 
 # Domains
 
-Northstar organizes product delivery into three domains:
+Example Org organizes product delivery into three domains:
 
 - [[domains/customer-experience/index|Customer Experience]] (strategy published)
 - [[domains/platform/index|Platform]] (strategy published)

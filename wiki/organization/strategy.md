@@ -1,7 +1,7 @@
 ---
-id: organization_strategy_northstar-2028
+id: organization_strategy_example-org-2028
 kind: organization_strategy
-title: Northstar Strategy 2028
+title: Example Org Strategy 2028
 scope: organization
 status: active
 owner: Sam Chen
@@ -19,9 +19,9 @@ related_to:
   - initiative_unified-onboarding-2026
 ---
 
-# Northstar Strategy 2028
+# Example Org Strategy 2028
 
-Northstar's company-level strategic framing through 2028 focuses on three measurable pillars.
+Example Org's company-level strategic framing through 2028 focuses on three measurable pillars.
 
 ## Strategic Pillars
 

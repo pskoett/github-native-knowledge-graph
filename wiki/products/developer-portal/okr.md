@@ -33,5 +33,5 @@ Give product teams self-serve SSO and paved-road templates so onboarding feature
 
 ## Key Results
 
-- Deliver unified SSO tenant provisioning API for [[products/northstar-web/index|Northstar Web]].
+- Deliver unified SSO tenant provisioning API for [[products/customer-web/index|Customer Web]].
 - Maintain core API availability at or above 99.95%.

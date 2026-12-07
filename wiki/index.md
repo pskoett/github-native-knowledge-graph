@@ -1,19 +1,19 @@
 ---
 id: index
 kind: index
-title: Northstar Knowledge Graph Index
+title: Example Org Knowledge Graph Index
 scope: navigation
 updated: 2026-12-05
 ---
 
-# Northstar Knowledge Graph
+# Example Org Knowledge Graph
 
-Welcome to the example shared-context knowledge graph for **Northstar** (a fictional company shipped with this template so the graph explorer, CLI, evals, and Copilot Space work immediately). Run `npm run init -- --reset` when you are ready to replace this example with your own organization.
+Welcome to the example shared-context knowledge graph for **Example Org** (a fictional company shipped with this template so the graph explorer, CLI, evals, and Copilot Space work immediately). Run `npm run init -- --reset` when you are ready to replace this example with your own organization.
 
 ## Entry Points
 
 - [[log|Wiki Change Log]]
-- [[organization/strategy|Northstar Strategy 2028]]
+- [[organization/strategy|Example Org Strategy 2028]]
 - [[organization/operating-model|Product Operating Model]]
 - [[policies/source-authority|Source Authority Policy]]
 

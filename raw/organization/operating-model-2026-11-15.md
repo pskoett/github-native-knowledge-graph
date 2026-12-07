@@ -1,4 +1,4 @@
-# Northstar Product Operating Model (Source Capture)
+# Example Org Product Operating Model (Source Capture)
 
 - Captured on: 2026-11-15
 - Source system: Product Operations Guide (example capture)
@@ -10,5 +10,5 @@ Foundational maintenance, security work, and compliance tasks remain essential i
 
 ## OKR Cadence
 
-Northstar runs three four-month OKR cycles per year (C1: Jan-Apr, C2: May-Aug, C3: Sep-Dec).
+Example Org runs three four-month OKR cycles per year (C1: Jan-Apr, C2: May-Aug, C3: Sep-Dec).
 Preparation follows Definition, Alignment, and Commitment. Cross-team initiatives use explicit dependency links rather than implicit assumptions.

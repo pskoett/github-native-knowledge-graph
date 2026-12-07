@@ -5,7 +5,7 @@
 
 ## Scope
 
-Cross-team initiative uniting Checkout Team (Northstar Web) and Platform Core (Developer Portal) to deliver unified SSO and guided workspace creation.
+Cross-team initiative uniting Checkout Team (Customer Web) and Platform Core (Developer Portal) to deliver unified SSO and guided workspace creation.
 
 ## Experiment: Guided Workspace Setup
 

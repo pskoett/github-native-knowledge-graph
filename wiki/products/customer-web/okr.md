@@ -1,7 +1,7 @@
 ---
-id: okr_northstar-web-c3-2026
+id: okr_customer-web-c3-2026
 kind: okr
-title: Northstar Web C3 2026 OKRs
+title: Customer Web C3 2026 OKRs
 scope: product
 status: active
 owner: Alex Rivera
@@ -15,7 +15,7 @@ sources:
 domains:
   - domain_customer-experience
 products:
-  - product_northstar-web
+  - product_customer-web
 teams:
   - team_checkout-team
 supports_goal:
@@ -24,7 +24,7 @@ initiatives:
   - initiative_unified-onboarding-2026
 ---
 
-# Northstar Web C3 2026 OKRs
+# Customer Web C3 2026 OKRs
 
 ## Objective
 

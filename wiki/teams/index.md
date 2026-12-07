@@ -14,7 +14,7 @@ sources:
 
 # Teams
 
-Active Northstar product teams:
+Active Example Org product teams:
 
 - [[teams/checkout-team/index|Checkout Team]] (Customer Experience)
 - [[teams/platform-core/index|Platform Core]] (Platform)

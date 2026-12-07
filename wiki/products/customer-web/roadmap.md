@@ -1,7 +1,7 @@
 ---
-id: roadmap_northstar-web
+id: roadmap_customer-web
 kind: roadmap
-title: Northstar Web Roadmap
+title: Customer Web Roadmap
 scope: product
 status: active
 owner: Alex Rivera
@@ -15,14 +15,14 @@ sources:
 domains:
   - domain_customer-experience
 products:
-  - product_northstar-web
+  - product_customer-web
 teams:
   - team_checkout-team
 initiatives:
   - initiative_unified-onboarding-2026
 ---
 
-# Northstar Web Roadmap
+# Customer Web Roadmap
 
 ## Now
 

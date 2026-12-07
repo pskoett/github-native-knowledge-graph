@@ -1,7 +1,7 @@
 {
   "site": {
     "eyebrow": "Shared Context",
-    "title": "Northstar Knowledge Graph",
+    "title": "Example Org Knowledge Graph",
     "description": "Interactive organizational knowledge graph generated from versioned Markdown shared context.",
     "repository": ""
   },

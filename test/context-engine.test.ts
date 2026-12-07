@@ -14,7 +14,7 @@ import {
 
 const REPO_ROOT = process.cwd();
 
-test('example Northstar wiki indexes and lints cleanly with zero errors or warnings', () => {
+test('Example Org starter wiki indexes and lints cleanly with zero errors or warnings', () => {
   const report = lintContext(REPO_ROOT);
   assert.equal(report.ok, true, `Lint errors: ${JSON.stringify(report.errors)}`);
   assert.equal(report.errors.length, 0);
@@ -22,7 +22,7 @@ test('example Northstar wiki indexes and lints cleanly with zero errors or warni
   assert.ok(report.checkedNodes >= 20);
 });
 
-test('queryNodes and graph projection resolve Northstar teams, domains, and relations', () => {
+test('queryNodes and graph projection resolve Example Org teams, domains, and relations', () => {
   const indexed = indexContext(REPO_ROOT);
   const teams = queryNodes(indexed, { kind: 'team' });
   assert.equal(teams.length, 2);
@@ -34,7 +34,7 @@ test('queryNodes and graph projection resolve Northstar teams, domains, and rela
   const graph = buildGraphProjection(indexed, { commitSha: 'abc12345' });
   assert.equal(graph.counts.nodes, indexed.nodes.length);
   assert.ok(graph.counts.edges > 0);
-  assert.ok(graph.edges.some((edge) => edge.from === 'team_checkout-team' && edge.to === 'product_northstar-web'));
+  assert.ok(graph.edges.some((edge) => edge.from === 'team_checkout-team' && edge.to === 'product_customer-web'));
 });
 
 test('initContext scaffolds a clean blank starter that passes lint', () => {

@@ -12,4 +12,4 @@ The evaluation suite in `.evals/context-frame.json` checks two things:
 
 ## Customizing for Your Organization
 
-After resetting the Northstar example data (`npm run init -- --reset`), replace the 5 example cases in `.evals/context-frame.json` with 5 to 10 high-value real questions colleagues actually ask about your organization. Keep expected IDs grounded in real `wiki/` pages and treat cases as stable benchmarks.
+After resetting the Example Org example data (`npm run init -- --reset`), replace the 5 example cases in `.evals/context-frame.json` with 5 to 10 high-value real questions colleagues actually ask about your organization. Keep expected IDs grounded in real `wiki/` pages and treat cases as stable benchmarks.

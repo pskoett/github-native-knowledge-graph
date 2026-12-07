@@ -27,9 +27,9 @@ Click **Use this template** on GitHub and clone your new repository.
 
 Follow [`docs/space-distribution.md`](space-distribution.md) to create an org-owned Copilot Space attached to the `wiki/` folder and paste [`docs/space/instructions.md`](space/instructions.md) into the Space's instructions field.
 
-### 5. Replace the Northstar example data
+### 5. Replace the Example Org example data
 
-When you are ready to replace the sample Northstar graph with your own organization:
+When you are ready to replace the Example Org starter graph with your own organization:
 
 ```bash
 npm install

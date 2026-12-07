@@ -17,7 +17,7 @@ domains:
 teams:
   - team_checkout-team
 products:
-  - product_northstar-web
+  - product_customer-web
 ---
 
 # Alex Rivera

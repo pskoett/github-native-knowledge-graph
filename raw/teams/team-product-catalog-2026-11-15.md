@@ -5,6 +5,6 @@
 
 ## Domains, Teams, and Products
 
-- **Customer Experience** domain -> **Checkout Team** (PM: Alex Rivera) -> owns **Northstar Web**
+- **Customer Experience** domain -> **Checkout Team** (PM: Alex Rivera) -> owns **Customer Web**
 - **Platform** domain -> **Platform Core** (PM: Sam Chen) -> owns **Developer Portal**
 - **Data & Insights** domain -> active domain; strategy and product catalog entries pending publication.

@@ -5,5 +5,5 @@
 
 ## Strategic Focus
 
-Make Northstar Web self-serve from signup to first shared workspace, eliminating manual onboarding calls for teams under 50 seats.
+Make Customer Web self-serve from signup to first shared workspace, eliminating manual onboarding calls for teams under 50 seats.
 Key bet: guided workspace setup paired with transparent self-serve billing.

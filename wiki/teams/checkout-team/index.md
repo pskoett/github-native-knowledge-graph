@@ -15,23 +15,23 @@ sources:
 domains:
   - domain_customer-experience
 products:
-  - product_northstar-web
+  - product_customer-web
 okrs:
-  - okr_northstar-web-c3-2026
+  - okr_customer-web-c3-2026
 roadmaps:
-  - roadmap_northstar-web
+  - roadmap_customer-web
 related_to:
   - person_alex-rivera
 ---
 
 # Checkout Team
 
-Checkout Team builds onboarding, workspace setup, and self-serve billing inside [[products/northstar-web/index|Northstar Web]].
+Checkout Team builds onboarding, workspace setup, and self-serve billing inside [[products/customer-web/index|Customer Web]].
 
 ## Quick Navigation
 
 - **Domain:** [[domains/customer-experience/index|Customer Experience]]
 - **Product Lead:** [[people/alex-rivera/index|Alex Rivera]]
-- **Product:** [[products/northstar-web/index|Northstar Web]]
-- **Current OKR:** [[products/northstar-web/okr|Northstar Web C3 2026 OKRs]]
-- **Roadmap:** [[products/northstar-web/roadmap|Northstar Web Roadmap]]
+- **Product:** [[products/customer-web/index|Customer Web]]
+- **Current OKR:** [[products/customer-web/okr|Customer Web C3 2026 OKRs]]
+- **Roadmap:** [[products/customer-web/roadmap|Customer Web Roadmap]]
