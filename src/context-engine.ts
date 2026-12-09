@@ -1246,8 +1246,16 @@ export function getWikiPage(
 }
 
 function templateDirectory(): string {
-  const filePath = fileURLToPath(import.meta.url);
-  return resolve(dirname(filePath), '..', 'templates', 'bootstrap');
+  const currentDir = dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    resolve(currentDir, '..', 'templates', 'bootstrap'),
+    resolve(currentDir, '..', '..', 'templates', 'bootstrap')
+  ];
+  const existing = candidates.find((candidate) => existsSync(candidate));
+  if (!existing) {
+    throw new Error(`Bootstrap templates directory not found (checked: ${candidates.join(', ')}).`);
+  }
+  return existing;
 }
 
 export function initContext(rootDir = process.cwd()): string {

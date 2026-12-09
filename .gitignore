@@ -8,3 +8,6 @@ web/dist/
 
 # Local QMD search index and embedding-model cache (machine-specific, rebuilt on demand)
 .qmd/
+
+# Amp orb runtime portal manifests
+.amp/portals/*

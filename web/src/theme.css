@@ -1544,11 +1544,20 @@
   }
 
   .graph-toolbar {
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .graph-toolbar [data-slot="toggle-group"] {
     display: none;
+  }
+
+  .nav-trail {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .nav-trail-crumb {
+    max-width: min(12.5rem, 48vw);
   }
 
   /* On phones the legend sits above the zoom cluster instead of beside it. */

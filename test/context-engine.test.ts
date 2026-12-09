@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -44,6 +45,20 @@ test('initContext scaffolds a clean blank starter that passes lint', () => {
     const report = lintContext(tempRoot);
     assert.equal(report.ok, true, `Starter lint errors: ${JSON.stringify(report.errors)}`);
     assert.ok(report.checkedNodes > 0);
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('compiled dist CLI init scaffolds starter pages and raw files', () => {
+  const compiledCli = join(REPO_ROOT, 'dist', 'src', 'cli.js');
+  assert.equal(existsSync(compiledCli), true, 'Expected dist/src/cli.js to be built before running tests');
+  const tempRoot = mkdtempSync(join(tmpdir(), 'kg-dist-init-test-'));
+  try {
+    execFileSync(process.execPath, [compiledCli, 'init', tempRoot], { stdio: 'pipe' });
+    const report = lintContext(tempRoot);
+    assert.equal(report.ok, true, `Starter lint errors: ${JSON.stringify(report.errors)}`);
+    assert.ok(report.checkedNodes >= 18, `Expected starter wiki pages, got ${report.checkedNodes}`);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
