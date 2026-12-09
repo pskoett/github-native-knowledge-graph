@@ -1,81 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 452" role="img" aria-labelledby="title desc">
   <title id="title">Index-Only Copilot Space and Shared-Context Skill Retrieval Architecture</title>
   <desc id="desc">Diagram showing how an agent uses the shared-context skill to read lightweight hub index.md files from a GitHub Copilot Space first, then fetch only the exact wiki pages needed on demand from GitHub.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
-    </marker>
     <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
     </marker>
   </defs>
 
-  <rect width="960" height="440" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect width="1060" height="452" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
 
   <!-- Header -->
   <text x="32" y="40" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">How the Copilot Space and shared-context skill work together</text>
-  <text x="32" y="62" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Progressive disclosure: pre-load only hub index.md files (&lt;5% tokens) in the Space, then fetch exact wiki pages on demand.</text>
+  <text x="32" y="62" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Pre-load only hub index.md files (&lt;5% tokens) in the Space, then fetch exact wiki pages on demand.</text>
 
-  <!-- Step 1: User + Agent + Skill -->
-  <rect x="32" y="92" width="210" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="32" y="92" width="210" height="34" rx="10" fill="#eff6ff"/>
-  <rect x="32" y="114" width="210" height="12" fill="#eff6ff"/>
-  <text x="46" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">1. Colleague + Copilot Agent</text>
+  <!-- Step 1: User + Agent + Skill (x=32..246, w=214) -->
+  <rect x="32" y="92" width="214" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="32" y="92" width="214" height="34" rx="10" fill="#eff6ff"/>
+  <rect x="32" y="114" width="214" height="12" fill="#eff6ff"/>
+  <text x="46" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">1. Colleague + Copilot agent</text>
   <text x="46" y="148" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1e293b">Asks a normal org question:</text>
   <text x="46" y="168" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">"Who owns Customer Web</text>
   <text x="46" y="184" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#475569">and what are their OKRs?"</text>
-  <rect x="46" y="204" width="182" height="68" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="58" y="224" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">shared-context skill</text>
-  <text x="58" y="241" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Tells the agent where the Space</text>
-  <text x="58" y="256" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">and repo live + lookup order</text>
+  <rect x="46" y="206" width="186" height="70" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="58" y="226" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">shared-context skill</text>
+  <text x="58" y="244" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Org plugin (default install):</text>
+  <text x="58" y="260" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Space + repo + lookup order</text>
 
-  <!-- Arrow 1 -> 2 -->
-  <line x1="242" y1="186" x2="292" y2="186" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
-  <text x="247" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#2563eb">get_copilot</text>
-  <text x="252" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#2563eb">_space</text>
+  <!-- Arrow 1 -> 2 (gap x=246..342, width=96, center=294) -->
+  <line x1="252" y1="192" x2="334" y2="192" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="294" y="180" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">get_copilot</text>
+  <text x="294" y="210" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">_space</text>
 
-  <!-- Step 2: Copilot Space (Index-Only) -->
-  <rect x="298" y="92" width="278" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.75"/>
-  <rect x="298" y="92" width="278" height="34" rx="10" fill="#dbeafe"/>
-  <rect x="298" y="114" width="278" height="12" fill="#dbeafe"/>
-  <text x="312" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">2. Copilot Space (Index-Only Map)</text>
-  <text x="312" y="146" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Pre-loaded Sources (&lt;5% tokens):</text>
-  <text x="312" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/index.md          (&lt;1%)</text>
-  <text x="312" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/domains/index.md  (&lt;1%)</text>
-  <text x="312" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/products/index.md (&lt;1%)</text>
-  <text x="312" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/teams/index.md    (&lt;1%)</text>
-  <text x="312" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/people/index.md   (&lt;1%)</text>
-  <rect x="312" y="250" width="250" height="26" rx="5" fill="#fef2f2" stroke="#fecaca"/>
-  <text x="322" y="267" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#991b1b">Skip: wiki/log.md (bloat), AGENTS.md, skills/</text>
+  <!-- Step 2: Copilot Space (Index-Only) (x=342..626, w=284) -->
+  <rect x="342" y="92" width="284" height="200" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.75"/>
+  <rect x="342" y="92" width="284" height="34" rx="10" fill="#dbeafe"/>
+  <rect x="342" y="114" width="284" height="12" fill="#dbeafe"/>
+  <text x="356" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">2. Copilot Space (index-only map)</text>
+  <text x="356" y="146" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Pre-loaded sources (&lt;5% tokens):</text>
+  <text x="356" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/index.md          (&lt;1%)</text>
+  <text x="356" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/domains/index.md  (&lt;1%)</text>
+  <text x="356" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/products/index.md (&lt;1%)</text>
+  <text x="356" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/teams/index.md    (&lt;1%)</text>
+  <text x="356" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">• wiki/people/index.md   (&lt;1%)</text>
+  <rect x="356" y="252" width="256" height="26" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="366" y="269" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#991b1b">Skip: wiki/log.md (bloat), AGENTS.md, skills/</text>
 
-  <!-- Arrow 2 -> 3 -->
-  <line x1="576" y1="186" x2="640" y2="186" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
-  <text x="580" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#2563eb">get_file_</text>
-  <text x="583" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#2563eb">contents</text>
+  <!-- Arrow 2 -> 3 (gap x=626..722, width=96, center=674) -->
+  <line x1="632" y1="192" x2="714" y2="192" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="674" y="180" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">get_file_</text>
+  <text x="674" y="210" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">contents</text>
 
-  <!-- Step 3: GitHub Repo (On-Demand Full Pages) -->
-  <rect x="646" y="92" width="282" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="646" y="92" width="282" height="34" rx="10" fill="#ecfdf5"/>
-  <rect x="646" y="114" width="282" height="12" fill="#ecfdf5"/>
-  <text x="660" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">3. GitHub Repo (On-Demand Reads)</text>
-  <text x="660" y="146" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Fetched only for the specific question:</text>
-  <text x="660" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#1e293b">• wiki/products/customer-web/index.md</text>
-  <text x="660" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#1e293b">• wiki/products/customer-web/okr.md</text>
-  <text x="660" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#1e293b">• wiki/teams/checkout-team/index.md</text>
-  <text x="660" y="226" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Fallback: search_code scoped to repo</text>
-  <text x="660" y="244" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Provenance: read raw/ only when needed</text>
-  <text x="660" y="268" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#047857">Read-only on main - never edits wiki/</text>
+  <!-- Step 3: GitHub Repo (On-Demand Full Pages) (x=722..1028, w=306) -->
+  <rect x="722" y="92" width="306" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="722" y="92" width="306" height="34" rx="10" fill="#ecfdf5"/>
+  <rect x="722" y="114" width="306" height="12" fill="#ecfdf5"/>
+  <text x="736" y="114" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">3. GitHub repo (on-demand reads)</text>
+  <text x="736" y="146" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Fetched only for the specific question:</text>
+  <text x="736" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#1e293b">• wiki/products/customer-web/index.md</text>
+  <text x="736" y="184" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#1e293b">• wiki/products/customer-web/okr.md</text>
+  <text x="736" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#1e293b">• wiki/teams/checkout-team/index.md</text>
+  <text x="736" y="226" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Fallback: search_code scoped to repo</text>
+  <text x="736" y="244" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Provenance: read raw/ only when needed</text>
+  <text x="736" y="269" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#047857">Read-only on main, never edits wiki/</text>
 
-  <!-- Bottom Bar: Live Data Handoff + Write-Back Boundary -->
-  <rect x="32" y="314" width="430" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="48" y="338" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">4. Optional Live Data Handoff (if current metrics/status needed)</text>
-  <text x="48" y="358" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Use shared context for definitions, owners, and source pointers first.</text>
-  <text x="48" y="376" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Then query authorized live tools (Jira, catalog, telemetry) and report</text>
-  <text x="48" y="394" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">dated shared-context baselines separately from live observations.</text>
+  <!-- Bottom Bar: Live Data Handoff (x=32..514, w=482) + Write-Back Boundary (x=546..1028, w=482) -->
+  <rect x="32" y="318" width="482" height="102" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="48" y="342" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">4. Optional live data handoff (current metrics or status)</text>
+  <text x="48" y="364" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Use shared context for definitions, owners, and source pointers first.</text>
+  <text x="48" y="382" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Then query authorized live MCP tools and report dated shared-context</text>
+  <text x="48" y="400" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">baselines separately from live observations.</text>
 
-  <rect x="498" y="314" width="430" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="514" y="338" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">5. Write-Back Boundary (Spot a Gap or Outdated Fact?)</text>
-  <text x="514" y="358" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Both the Space and the skill are strictly read-only. Updates flow through:</text>
-  <text x="514" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e293b">Suggest update / GitHub Issue -&gt; inbox/issues/ -&gt; PR Judge -&gt; main</text>
-  <text x="514" y="396" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Merged PRs automatically update GitHub Pages and the Space indexes.</text>
+  <rect x="546" y="318" width="482" height="102" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="562" y="342" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">5. Write-back boundary (spot a gap or outdated fact?)</text>
+  <text x="562" y="364" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Both the Space and the skill are read-only. Updates flow through:</text>
+  <text x="562" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" fill="#1e293b">Suggest update / Issue -&gt; inbox/issues/ -&gt; PR judge -&gt; main</text>
+  <text x="562" y="403" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Merged PRs update GitHub Pages and the Space indexes automatically.</text>
 </svg>
