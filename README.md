@@ -8,7 +8,7 @@ A GitHub-native template for shared organizational context, using **zero externa
 - **Automated intake & maintenance:** **GitHub Agentic Workflows (`gh aw`)** for GitHub Issue intake, PR source judging, scheduled maintenance, and weekly health/usefulness evaluations.
 - **Optional external MCP connectors:** Copy-paste presets (`docs/mcp-presets/`) for Atlassian (Jira/Confluence), Slack, and DX so Copilot and `gh aw` can verify claims against your live systems of record.
 
-Ships with a complete fictional **Example Org** graph so the GitHub Pages UI, CLI, decay scanner, evals, and Copilot Space work immediately on day one.
+Ships with a complete fictional **Example Org** graph so the GitHub Pages UI ([live demo](https://pskoett.github.io/github-native-knowledge-graph/)), CLI, decay scanner, evals, and Copilot Space work immediately on day one.
 
 ## Quickstart (3 Tiers)
 
@@ -33,7 +33,7 @@ Add one repository secret to activate the autonomous workflows:
 1. Create a fine-grained PAT with **Copilot Requests** permission and save it as `COPILOT_API_KEY` in **Settings -> Secrets and variables -> Actions**.
 2. Run **Actions -> Copilot authentication smoke test** to verify `COPILOT_API_KEY`.
 3. Enable **Allow GitHub Actions to create and approve pull requests** in **Settings -> Actions -> General** and **Allow auto-merge** in **Settings -> General**.
-4. You now have four compiled `gh aw` workflows ready to run:
+4. You now have four compiled `gh aw` workflows ready to run (all loading [`.github/skills/gh-aw-operations/SKILL.md`](.github/skills/gh-aw-operations/SKILL.md) for process guardrails and human-readable GitHub comments):
    - **Issue context intake** (`.github/workflows/issue-context-intake.md`): captures relevant GitHub issues (including those filed from the GitHub Pages **Suggest update** button) into `inbox/issues/`.
    - **PR context judge** (`.github/workflows/pr-context-judge.md`): read-only verification judge for content-only `wiki/` PRs (`judge:approved` vs. `needs-human-review`).
    - **Weekly context maintenance** (`.github/workflows/weekly-context-maintenance.md`): triages `inbox/issues/` and audits overdue evidence.

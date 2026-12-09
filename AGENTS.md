@@ -9,7 +9,7 @@ This repository is a shared, wiki-style organizational knowledge graph built on 
 - `inbox/issues/` is the staging area for suggested updates submitted via GitHub Issues
 - `src/cli.ts` is the local query, lint, decay, and evaluation surface
 - GitHub Pages (`deploy-pages.yml`) is the visual graph explorer
-- GitHub Copilot Space (attached to `wiki/`) is the read-only conversational Q&A surface
+- GitHub Copilot Space (index-only hub `index.md` files, paired with `.github/skills/shared-context/SKILL.md`) is the read-only conversational Q&A surface
 - GitHub Agentic Workflows (`.github/workflows/*.md`) handle issue intake, PR source judging, scheduled maintenance, and weekly evaluations
 
 ## Read Order

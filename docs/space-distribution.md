@@ -1,81 +1,68 @@
-# Distribution via a GitHub Copilot Space + `shared-context` Skill
+# GitHub Copilot Space and `shared-context` skill
 
-A **GitHub Copilot Space** paired with the **[`shared-context` skill](../../.github/skills/shared-context/SKILL.md)** is the primary conversational consumption layer for this knowledge graph. It lets colleagues and coding agents answer questions about organizational strategy, domains, products, teams, initiatives, and decisions without cloning the repository, running a database, or blowing their token budget.
+A GitHub Copilot Space paired with the [`shared-context` skill](../.github/skills/shared-context/SKILL.md) lets colleagues and coding agents ask questions about strategy, domains, products, teams, initiatives, and decisions without cloning the repo, running a database, or filling the context window.
 
-Both the Space and the skill are strictly **read-only**. All updates still flow through GitHub Issues (`inbox/issues/`) and reviewed pull requests into `main`.
+Both the Space and the skill are read-only. Updates still go through GitHub Issues (`inbox/issues/`) and reviewed pull requests into `main`.
 
 ![How the index-only Copilot Space and shared-context skill work together](images/space-retrieval-architecture.svg)
 
----
+## Why attach only hub `index.md` files
 
-## Why Index-Only Sources? (The Token-Budget Reasoning)
+In GitHub Copilot Spaces, every file listed under **Sources** loads into the Space context window on every turn (shown by the `%` meter next to each file).
 
-In GitHub Copilot Spaces, **every individual file added under Sources is pre-loaded into the Space's context window on every turn** (shown by the `%` meter next to each file).
+- Attaching full pages or `wiki/log.md` wastes context fast. A growing changelog alone can take 20% or more of the Space window before anyone asks a question.
+- Attaching maintainer files (`AGENTS.md`, `.github/skills/`) adds tooling rules that Q&A users do not need.
+- Attaching only the hub `index.md` files (`wiki/index.md`, `wiki/domains/index.md`, `wiki/products/index.md`, `wiki/teams/index.md`, `wiki/people/index.md`) gives the agent the full map of the organization in under 5% of the window.
 
-- If you attach full documentation pages or `wiki/log.md` (which grows with every change), a single changelog file can consume **20%+ of your Space context window** before the user even asks a question.
-- Attaching maintainer files (`AGENTS.md`, `.github/skills/`) wastes more context and confuses Q&A consumers with repository-maintenance rules.
-- Instead, **attach only the lightweight hub `index.md` files** (`wiki/index.md`, `wiki/domains/index.md`, `wiki/products/index.md`, `wiki/teams/index.md`, `wiki/people/index.md`, plus any new hub `index.md` files you add later).
+The two pieces then work in order:
 
-This gives you **progressive disclosure**:
-1. **Tiny baseline (<5% tokens):** The Space pre-loads the entire map of the organization (every domain, product, team, person, initiative, and reference link) in just a few kilobytes.
-2. **Exact on-demand reads:** The **`shared-context` skill** tells any Copilot agent *where the Space and repository live* and instructs it to read the Space indexes first (`get_copilot_space`), then fetch only the 1 to 3 exact `wiki/...` pages needed from `<OWNER>/<REPO>` on `main` (`get_file_contents` / `search_code`).
-3. **Always fresh:** Because the attached `index.md` files track `main` on GitHub and leaf pages are read directly from `main`, every merged PR updates both the Space map and the visual GitHub Pages explorer automatically with zero sync scripts.
+1. The Space loads the lightweight hub indexes so the agent sees every domain, product, team, person, initiative, and reference link.
+2. The `shared-context` skill tells the agent where the Space and repository live, so it reads the Space indexes first (`get_copilot_space`) and fetches only the 1 to 3 exact `wiki/...` pages needed from `<OWNER>/<REPO>` on `main` (`get_file_contents` or `search_code`).
+3. Because each `index.md` tracks `main` and leaf pages are read directly from `main`, every merged PR updates the Space map and GitHub Pages site automatically.
 
-> **Pure web-chat note (without GitHub file-fetch tools):** If your users ask questions directly inside the github.com Copilot Space web chat *without* an agent that calls `get_file_contents` on the repo, test whether the Space can answer a detail that lives below `index.md` (for example, *"What are Customer Web's OKRs?"*). If web chat says it does not have the detail, either pair users with the `shared-context` skill in Copilot Chat / Desktop / CLI / IDE (recommended for lowest tokens) or attach the repository source so web chat can search all `wiki/` pages via retrieval.
+> **Using github.com web chat without an agent?** Test a question whose answer lives below `index.md` (for example, *"What are Customer Web's OKRs?"*). If web chat says it lacks that detail, either use Copilot with the `shared-context` skill (Desktop, CLI, IDE, or agent mode) to keep tokens low, or attach the repository source so web chat can search all of `wiki/`.
 
----
+## Example Org Space setup
 
-## Reference Screenshot (Example Org Space)
+Here is the Example Org Copilot Space with only the five hub `index.md` files attached, each using under 1% of the context window:
 
-This is what a clean, low-token Copilot Space looks like using only the 5 Example Org hub `index.md` files (each `<1%` of the context window):
+![Configured Example Org Copilot Space showing instructions and five index.md sources under 1% each](images/copilot-space-setup.png)
 
-![Configured Example Org Copilot Space showing Instructions and five index.md sources under 1% each](images/copilot-space-setup.png)
+## Step 1: Create the Copilot Space
 
----
-
-## Step 1: Create the Copilot Space (One-Time Setup)
-
-1. Confirm your repository is pushed to GitHub (`main` branch).
-2. Create an **organization-owned** Copilot Space (under **github.com -> Copilot -> Spaces -> Create space**).
-3. Ensure every intended consumer has at least **Read** access to this repository. Repo-backed Space sources are only visible to viewers who independently have repository read permission.
-4. Add a short description (e.g., *"Shared strategy, domains, teams, products, and decisions for Example Org"*).
-5. Click **+ Add sources -> Add files from GitHub** and select **only the hub `index.md` files** on `main` (listed in [`docs/space/core-pages.json`](space/core-pages.json)):
+1. Push your repository to GitHub (`main` branch).
+2. Create an organization-owned Copilot Space under **github.com -> Copilot -> Spaces -> Create space**.
+3. Give every intended viewer at least **Read** access to this repository. GitHub hides repository-backed Space sources from users who do not have repo read access.
+4. Add a short description (for example, *"Shared strategy, domains, teams, products, and decisions for Example Org"*).
+5. Click **+ Add sources -> Add files from GitHub** and attach only the hub `index.md` files on `main` (listed in [`docs/space/core-pages.json`](space/core-pages.json)):
    - `wiki/index.md`
    - `wiki/domains/index.md`
    - `wiki/products/index.md`
    - `wiki/teams/index.md`
    - `wiki/people/index.md`
-   *(When your graph grows and you add hubs such as `wiki/initiatives/index.md`, `wiki/policies/index.md`, or `wiki/references/index.md`, attach those hub `index.md` files too. Never attach `wiki/log.md`, `AGENTS.md`, or `.github/skills/`.)*
-6. Copy everything below the horizontal rule in [`docs/space/instructions.md`](space/instructions.md) (replacing `<ORG_NAME>` and `<OWNER>/<REPO>`) and paste it into the Space's **Instructions** field.
-7. Set general consumers as **Viewer** and repository maintainers as **Editor**.
+   When you add new top-level hubs later (such as `wiki/initiatives/index.md`, `wiki/policies/index.md`, or `wiki/references/index.md`), add those `index.md` files too. Skip `wiki/log.md`, `AGENTS.md`, and `.github/skills/`.
+6. Copy everything below the horizontal rule in [`docs/space/instructions.md`](space/instructions.md), replace `<ORG_NAME>` and `<OWNER>/<REPO>`, and paste it into **Instructions**.
+7. Set general consumers as **Viewer** and maintainers as **Editor**.
 
-Consumers need a Copilot plan with Spaces enabled by organization policy.
+Viewers need a Copilot plan with Spaces enabled by organization policy.
 
----
+## Step 2: Share the `shared-context` skill
 
-## Step 2: Distribute the `shared-context` Skill to Agents
+The Space holds the map; the [`shared-context` skill](../.github/skills/shared-context/SKILL.md) tells Copilot agents where that map and repo live and when to check them.
 
-The Copilot Space holds the map; the **[`shared-context` skill](../../.github/skills/shared-context/SKILL.md)** is the vehicle that makes every Copilot agent know *where* that map and repository live and *when* to consult them automatically.
+1. Fill in `<OWNER>/<SPACE_NAME>` and `<OWNER>/<REPO>` at the top of `.github/skills/shared-context/SKILL.md`.
+2. Distribute the skill through your organization's Copilot plugin marketplace (recommended so it works across every repo), or copy `.github/skills/shared-context/SKILL.md` into repos that need shared context.
+3. Make sure users have the GitHub MCP server enabled so agents can call `get_copilot_space`, `get_file_contents`, and `search_code`.
 
-1. Customize the three placeholders at the top of `.github/skills/shared-context/SKILL.md`:
-   - `<OWNER>/<SPACE_NAME>` (your Copilot Space owner and name)
-   - `<OWNER>/<REPO>` (your knowledge-graph repository)
-2. Distribute the skill to colleagues' agents using whichever channel your organization uses:
-   - **Organization Copilot plugin / skills marketplace** (recommended so every colleague gets it across all repos automatically), or
-   - Copy `.github/skills/shared-context/SKILL.md` into project repositories that need shared org context.
-3. Ensure users have the **GitHub MCP server** enabled so agents can call `get_copilot_space`, `get_file_contents`, and `search_code`.
+## Step 3: Verify the setup
 
----
-
-## Step 3: Verify End-to-End
-
-Open Copilot (Desktop, CLI, IDE, or github.com) with the `shared-context` skill active and run these two quick checks:
+Open Copilot with the `shared-context` skill active and run two checks:
 
 1. **Index-to-page lookup:** *"Which team owns Customer Web, and what are Customer Web's current OKRs?"*
-   - Expected: The agent reads the Space indexes, fetches `wiki/products/customer-web/index.md` and `wiki/products/customer-web/okr.md` on demand, and cites both paths.
-2. **Evidence freshness & gap honesty:** *"Is the `self-serve-onboarding` assumption up to date, and what is Data & Insights' domain strategy?"*
-   - Expected: Reports `wiki/assumptions/self-serve-onboarding.md` as overdue (`review_by: 2026-07-31`) and plainly states that `wiki/domains/data-insights/index.md` has no domain strategy yet rather than inventing one.
+   The agent should read the Space indexes, fetch `wiki/products/customer-web/index.md` and `wiki/products/customer-web/okr.md` on demand, and cite both files.
+2. **Freshness and gaps:** *"Is the `self-serve-onboarding` assumption up to date, and what is Data & Insights' domain strategy?"*
+   The agent should flag `wiki/assumptions/self-serve-onboarding.md` as overdue (`review_by: 2026-07-31`) and state plainly that `wiki/domains/data-insights/index.md` has no domain strategy yet.
 
-## Keeping the Space Fresh
+## Keeping it current
 
-Because every attached `index.md` source tracks `main`, no sync job is required. Every merged pull request into `wiki/` automatically updates both the GitHub Pages graph explorer and the Copilot Space. Whenever you add a new top-level hub directory with its own `index.md`, add that one file to the Space's **Sources**.
+Attached `index.md` files track `main`, so no sync job is needed. Merged PRs update the Space map and GitHub Pages automatically. When you add a new hub `index.md` to `wiki/`, add that one file to the Space's **Sources**.
