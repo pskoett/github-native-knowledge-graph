@@ -1,6 +1,6 @@
 # GitHub Copilot Space and `shared-context` skill
 
-A GitHub Copilot Space paired with the [`shared-context` skill](../.github/skills/shared-context/SKILL.md) lets colleagues and coding agents ask questions about strategy, domains, products, teams, initiatives, and decisions without cloning the repo, running a database, or filling the context window.
+A GitHub Copilot Space paired with the [`shared-context` skill](../.github/skills/shared-context/SKILL.md) lets colleagues and coding agents ask questions about strategy, domains, products, teams, initiatives, and decisions with nothing to host. The GitHub Copilot app and GitHub MCP server already include the Space and repository MCP tools natively (`get_copilot_space`, `list_copilot_spaces`, `get_file_contents`, `search_code`), so you do not need to deploy a database, backend, or custom MCP server.
 
 Both the Space and the skill are read-only. Updates still go through GitHub Issues (`inbox/issues/`) and reviewed pull requests into `main`.
 
