@@ -10,12 +10,18 @@ Follow the three tiers below in order. You can stop after Tier 1 for a zero-secr
 
 Click **Use this template** on GitHub and clone your new repository.
 
+> **Note:** GitHub copies only repository files and branches when creating from a template. Repository settings, GitHub Pages, branch rulesets, Actions permissions, and Actions secrets/variables are never copied and must be configured once in your new repository.
+
 ### 2. Enable GitHub Pages
 
 1. Go to **Settings -> Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. Push a commit to `main` or manually run **Actions -> Deploy knowledge graph to GitHub Pages**.
 4. Open your published URL. The **GitHub** and **Suggest update** buttons automatically link to your repository via `GITHUB_REPOSITORY` during the GitHub Actions build.
+
+> **Private personal repos:** GitHub Pages, branch rulesets, and **Allow auto-merge** require either a **public** repository, GitHub Pro, or a GitHub Team/Enterprise organization.
+
+> **Stopping at Tier 1 (no API keys)?** Open the **Actions** tab and disable the four `gh aw` workflows (`Issue context intake`, `PR context judge`, `Weekly context maintenance`, `Weekly context evaluation`) so their scheduled runs do not fail without `COPILOT_API_KEY`. You can re-enable them later when adopting Tier 2.
 
 ### 3. Customize branding and theme
 
@@ -46,18 +52,25 @@ Then:
 
 ## Tier 2: GitHub Agentic Workflows (`gh aw`)
 
-### 1. Repository settings
+### 1. Repository settings (apply in this order)
 
-1. **Settings -> General -> Pull Requests:** Enable **Allow squash merging**, **Allow auto-merge**, and **Automatically delete head branches**.
-2. **Settings -> Actions -> General -> Workflow permissions:** Select **Read and write permissions** and check **Allow GitHub Actions to create and approve pull requests**.
-3. **Settings -> Rules -> Rulesets (recommended):** Protect `main` and require the `validate` check (from `context-check.yml`) and `evidence-review` check (from `context-decay.yml`).
+1. **Settings -> Rules -> Rulesets (do this first):** Protect `main` and require the `validate` check (from `context-check.yml`) and `evidence-review` check (from `context-decay.yml`).
+   - *Why first:* GitHub keeps **Allow auto-merge** grayed out until `main` has at least one branch protection rule or ruleset with a merge requirement (and requires a public repo, GitHub Pro, or a Team/Enterprise org).
+2. **Settings -> General -> Pull Requests:**
+   - Enable **Allow squash merging**, **Allow auto-merge**, and **Automatically delete head branches**.
+   - Keep **Pull request permissions -> Creation allowed by: Collaborators only** (blocks unsolicited PRs on public repos while still allowing collaborators and GitHub Actions to open PRs).
+3. **Settings -> Actions -> General -> Workflow permissions:** Select **Read and write permissions** and check **Allow GitHub Actions to create and approve pull requests**.
 
 ### 2. Add `COPILOT_API_KEY` (and optional `GH_AW_CI_TRIGGER_TOKEN`)
 
+Add these under **Settings -> Secrets and variables -> Actions -> Secrets** (not Variables; GitHub workflows read `secrets.*`, and empty secrets are not supported):
+
 1. Create a fine-grained Personal Access Token (PAT) with **Account permissions -> Copilot Requests (Read-only)** (or use your organization's approved Copilot token).
-2. Add it as a repository secret named `COPILOT_API_KEY` under **Settings -> Secrets and variables -> Actions**.
-3. *(Optional, recommended if you enforce required PR checks on `main`)* Add a fine-grained PAT with **Contents: Read and write** on this repository as `GH_AW_CI_TRIGGER_TOKEN`. `refresh-maintenance-prs.yml` uses it only for pushing refreshed maintenance branches so GitHub triggers native `pull_request` checks (`validate`, `evidence-review`, and `pr-context-judge`) cleanly without hitting `GITHUB_TOKEN` push restrictions. If omitted, it falls back to `GH_TOKEN` + `workflow_dispatch`.
+2. Add it as a repository secret named `COPILOT_API_KEY`.
+3. *(Optional, recommended when required PR checks are enabled on `main`)* Add a fine-grained PAT with **Contents: Read and write** on this repository as `GH_AW_CI_TRIGGER_TOKEN`. `refresh-maintenance-prs.yml` uses it only for pushing refreshed maintenance branches so GitHub triggers native `pull_request` checks (`validate`, `evidence-review`, and `pr-context-judge`) cleanly without hitting `GITHUB_TOKEN` push restrictions. If omitted, it falls back to `GH_TOKEN` + `workflow_dispatch`.
 4. Run **Actions -> Copilot authentication smoke test** (`context-auth-smoke.yml`) to verify `COPILOT_API_KEY`.
+
+> **Public repository security note:** `issue-context-intake.md` defaults to `roles: all` for internal organization repositories where any colleague may submit suggestions. If your repository is **public** and has `COPILOT_API_KEY` configured, change `roles: all` to `roles: [admin, maintainer, write]` in `.github/workflows/issue-context-intake.md` and run `gh aw compile` so external users cannot trigger your Copilot token by opening issues.
 
 ### 3. Workflows included out of the box
 
