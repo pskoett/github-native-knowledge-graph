@@ -6,9 +6,9 @@ A Space is a **read-only projection** of `wiki/`. All updates still flow through
 
 ## Attach Strategy: `wiki/` Folder Only
 
-Attach only the **`wiki/` folder** of your repository as a repository-folder source (it automatically tracks `main`).
+Attach the **`wiki/` folder** of your repository as a repository source (it automatically tracks `main`). If your GitHub UI only offers whole-repository attach rather than folder selection, attach the repository and rely on `docs/space/instructions.md`, which scopes answers to `wiki/` only.
 
-Do **not** attach the whole repository. Keeping the Space scoped to `wiki/` prevents tooling scripts, tests, raw captures, and inbox staging files from adding noise to Space retrieval.
+Do **not** pin `AGENTS.md`, `.github/skills/`, or `wiki/log.md` as individual fallback files: maintainer/tooling rules add noise and `wiki/log.md` grows rapidly as a changelog, consuming disproportionate Space context budget.
 
 ## One-Time Setup
 
