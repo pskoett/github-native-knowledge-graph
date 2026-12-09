@@ -1,14 +1,19 @@
 # GitHub-Native Knowledge Graph
 
-A GitHub template for shared organizational context that runs without external servers or databases. Once you turn on GitHub Agentic Workflows (`gh aw`) and connect read-only MCP servers to your own systems, scheduled workflows update and check the graph through pull requests.
+Give your colleagues and AI agents one trusted place to understand your organization: strategy, domains, products, teams, owners, OKRs, initiatives, assumptions, and decisions.
 
-- **Automated maintenance with `gh aw` and MCP:** Scheduled workflows read your systems through read-only MCP servers, save source captures under `raw/`, and open small PRs into `wiki/`. A separate `pr-context-judge` workflow checks every factual change against the cited sources, approves clean PRs for squash-merge, and holds conflicts or missing evidence for a human.
-- **Markdown store:** Versioned Markdown files with YAML frontmatter and `[[wikilinks]]` live under `wiki/`, backed by append-only captures under `raw/`.
-- **Visual explorer:** A static graph site builds and publishes to GitHub Pages (`deploy-pages.yml`), with a "Suggest update" button on every page.
-- **Low-token Q&A:** A read-only GitHub Copilot Space holds only the hub `index.md` files (under 5% of the context window). The [`shared-context` skill](.github/skills/shared-context/SKILL.md), distributed through a GitHub organization plugin that is preferably installed by default, tells Copilot agents where the Space and repository live so they fetch only the exact `wiki/` pages they need across every repo.
-- **Example MCP connectors:** The presets in [`docs/mcp-presets/`](docs/mcp-presets/README.md) (Atlassian, Slack, DX) are examples. Add or swap in whichever read-only MCP servers connect to your organization's tools, such as Linear, Notion, Backstage, ServiceNow, SharePoint, Google Workspace, or an internal catalog.
+Most companies scatter organizational context across slide decks, wikis, issue trackers, chat threads, and people's heads. Colleagues spend time hunting for who owns what, and AI agents either guess or need the same background pasted into every session. Internal wikis also fall out of date as soon as manual upkeep slows down.
 
-Includes a fictional **Example Org** graph so the GitHub Pages UI ([live demo](https://pskoett.github.io/github-native-knowledge-graph/)), CLI, decay scanner, evals, and Copilot Space work on day one.
+GitHub-Native Knowledge Graph solves both problems using only GitHub, with no external servers or databases:
+
+- **One navigable map for people:** Versioned Markdown files with YAML frontmatter and `[[wikilinks]]` under `wiki/` build into an interactive graph explorer on GitHub Pages, with a "Suggest update" button on every page.
+- **Fast, low-token grounding for AI agents:** A read-only GitHub Copilot Space holds only the hub `index.md` files (under 5% of the context window). The included [`shared-context` skill](.github/skills/shared-context/SKILL.md), distributed through a GitHub organization plugin that is preferably installed by default, tells Copilot agents where the Space and repository live so they fetch only the exact `wiki/` pages they need across every repository.
+- **Automated upkeep instead of stale pages:** Scheduled GitHub Agentic Workflows (`gh aw`) read your live systems through read-only MCP servers, save provenance captures under `raw/`, and open small PRs into `wiki/`. A separate `pr-context-judge` workflow checks every factual change against the cited sources, approves clean PRs for squash-merge, and holds conflicts or missing evidence for a human.
+- **Works with your existing stack:** The MCP presets under [`docs/mcp-presets/`](docs/mcp-presets/README.md) (Atlassian, Slack, DX) are examples. Add or swap in whichever read-only MCP servers connect to your organization's tools, such as Linear, Notion, Backstage, ServiceNow, SharePoint, Google Workspace, or an internal catalog.
+
+Try the interactive **Example Org** starter right away in the [live GitHub Pages demo](https://pskoett.github.io/github-native-knowledge-graph/). The repository includes all 28 Example Org pages so the graph explorer, CLI, decay scanner, evals, and Copilot Space work on day one.
+
+![How the index-only Copilot Space and shared-context skill work together](docs/images/space-retrieval-architecture.svg)
 
 ## How automated maintenance works
 
@@ -74,7 +79,9 @@ web/                            Neutral React + Cytoscape graph explorer for Git
 docs/                           Setup guide, Copilot Space docs, MCP examples, maintenance guides
 .github/workflows/              GitHub Actions + compiled gh aw agentic workflows
 .github/skills/                 Reusable skills (shared-context, gh-aw-operations, llm-wiki, decay, healing)
+.agents/                        Optional local agent workspace setup script
 templates/bootstrap/            Minimal blank starter used by `npm run init -- --reset`
+LICENSE                         MIT license
 ```
 
 ## Local CLI commands

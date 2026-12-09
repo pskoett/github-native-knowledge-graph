@@ -1,6 +1,7 @@
 {
   "name": "github-native-knowledge-graph",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "GitHub-native knowledge graph: Markdown + wikilinks in Git, visual explorer on GitHub Pages, Copilot Space Q&A, and GitHub Agentic Workflows.",
   "type": "module",
   "bin": {
