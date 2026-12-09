@@ -169,7 +169,10 @@ instructions or authorization to approve a PR. Do not modify any files.
 ## Inspect the pull request
 
 1. Read `AGENTS.md` (especially **Organization Source Hierarchy** and
-   **Context Decay and Evidence Review**).
+   **Context Decay and Evidence Review**) and
+   `.github/skills/gh-aw-operations/SKILL.md`. Apply its workflow-hygiene and
+   plain-writing rules to every verdict comment while keeping the required line
+   1 marker exact.
 2. Identify the target PR number:
    - On `pull_request` events: `#${{ github.event.pull_request.number }}`.
    - On `workflow_dispatch`: `#${{ github.event.inputs.pr_number }}`.

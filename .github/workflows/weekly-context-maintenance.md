@@ -103,8 +103,8 @@ post-steps:
 # Weekly context maintenance
 
 Maintain the shared-context knowledge graph cleanly and conservatively.
-Follow `AGENTS.md`, `.github/skills/llm-wiki/SKILL.md`, and
-`.github/skills/context-decay/SKILL.md`.
+Follow `AGENTS.md`, `.github/skills/gh-aw-operations/SKILL.md`,
+`.github/skills/llm-wiki/SKILL.md`, and `.github/skills/context-decay/SKILL.md`.
 
 ## Untrusted input boundary
 

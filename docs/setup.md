@@ -69,6 +69,10 @@ Then:
 | `weekly-context-evaluation.md` | Weekly (Fridays) + manual dispatch | Runs deterministic health/retrieval checks + advisory usefulness grading and opens a scorecard issue. |
 | `refresh-maintenance-prs.yml` | Push to `main` + workflow completion | Auto-refreshes additive `wiki/log.md` conflicts and merges judge-approved content-only PRs. |
 
+All four `gh aw` workflows load `.github/skills/gh-aw-operations/SKILL.md` for
+execution guardrails and plain, human-readable GitHub PR bodies, judge
+verdicts, and contributor comments.
+
 Whenever you edit any `.github/workflows/*.md` file, recompile its lockfile with the GitHub Agentic Workflows CLI:
 
 ```bash

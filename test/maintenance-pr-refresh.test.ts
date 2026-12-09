@@ -72,6 +72,19 @@ test('refresh-maintenance-prs workflow has checks:read and GH_AW_CI_TRIGGER_TOKE
   assert.ok(workflow.includes('GH_AW_CI_TRIGGER_TOKEN: ${{ secrets.GH_AW_CI_TRIGGER_TOKEN }}'));
   assert.ok(workflow.includes('persist-credentials: false'));
   assert.ok(!workflow.includes('pull_request_target'));
+
+  const skillPath = join(process.cwd(), '.github/skills/gh-aw-operations/SKILL.md');
+  const skill = readFileSync(skillPath, 'utf8');
+  assert.match(skill, /^---\nname: gh-aw-operations\ndescription: .+\n---\n/);
+  for (const wf of [
+    'weekly-context-maintenance',
+    'pr-context-judge',
+    'issue-context-intake',
+    'weekly-context-evaluation'
+  ]) {
+    const source = readFileSync(join(process.cwd(), `.github/workflows/${wf}.md`), 'utf8');
+    assert.ok(source.includes('.github/skills/gh-aw-operations/SKILL.md'), `${wf}.md must load gh-aw-operations`);
+  }
 });
 
 test('content-only path guard, review blocking, closing issue extraction, and additive log merge work', () => {

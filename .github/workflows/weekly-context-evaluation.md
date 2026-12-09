@@ -112,7 +112,8 @@ post-steps:
 # Weekly context health and usefulness evaluation
 
 Evaluate this repository's shared context and its actual retrieval behavior
-without modifying any files. Follow `AGENTS.md` and `docs/context-evaluation.md`.
+without modifying any files. Follow `AGENTS.md`,
+`.github/skills/gh-aw-operations/SKILL.md`, and `docs/context-evaluation.md`.
 Read `.evals/EVAL_INDEX.md` and `.evals/context-frame.json`. Do not alter cases
 or expectations.
 
