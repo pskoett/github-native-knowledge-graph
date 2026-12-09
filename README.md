@@ -8,7 +8,7 @@ A GitHub-native template for shared organizational context that runs with zero e
 - **Low-token Q&A:** Read-only GitHub Copilot Space (index-only hub files, under 5% of the context window) paired with the [`shared-context` skill](.github/skills/shared-context/SKILL.md) so agents find the Space automatically and fetch only the exact `wiki/` pages they need.
 - **Bring your own MCP connectors:** The presets in [`docs/mcp-presets/`](docs/mcp-presets/README.md) (Atlassian, Slack, DX) are examples. Swap in or add the read-only MCP servers that match your organization's real systems of record (for example Linear, Notion, Backstage, ServiceNow, SharePoint, Google Workspace, or an internal architecture catalog).
 
-Ships with a fictional **Example Org** graph so the GitHub Pages UI ([live demo](https://pskoett.github.io/github-native-knowledge-graph/)), CLI, decay scanner, evals, and Copilot Space work on day one.
+Includes a fictional **Example Org** graph so the GitHub Pages UI ([live demo](https://pskoett.github.io/github-native-knowledge-graph/)), CLI, decay scanner, evals, and Copilot Space work on day one.
 
 ## How automated maintenance works
 
