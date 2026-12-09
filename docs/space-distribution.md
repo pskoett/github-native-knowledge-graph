@@ -46,13 +46,70 @@ Here is the Example Org Copilot Space with only the five hub `index.md` files at
 
 Viewers need a Copilot plan with Spaces enabled by organization policy.
 
-## Step 2: Share the `shared-context` skill
+## Step 2: Distribute the `shared-context` skill via an org plugin
 
-The Space holds the map; the [`shared-context` skill](../.github/skills/shared-context/SKILL.md) tells Copilot agents where that map and repo live and when to check them.
+The Space holds the map, and the [`shared-context` skill](../.github/skills/shared-context/SKILL.md) tells Copilot agents where that map and repository live and when to check them.
+
+Package the skill in a GitHub organization Copilot plugin and enable it as a **default-installed plugin** across your organization whenever possible. When the plugin is installed by default, colleagues do not have to remember to add it or copy files into every repository. Every Copilot session automatically knows how to find your shared context.
+
+### Recommended: GitHub organization Copilot plugin (installed by default)
 
 1. Fill in `<OWNER>/<SPACE_NAME>` and `<OWNER>/<REPO>` at the top of `.github/skills/shared-context/SKILL.md`.
-2. Distribute the skill through your organization's Copilot plugin marketplace (recommended so it works across every repo), or copy `.github/skills/shared-context/SKILL.md` into repos that need shared context.
-3. Make sure users have the GitHub MCP server enabled so agents can call `get_copilot_space`, `get_file_contents`, and `search_code`.
+2. Add the customized skill to your organization's Copilot plugin marketplace repository (for example `<ORG>/agent-plugins`):
+
+```text
+.github/plugin/marketplace.json
+plugins/org-context/
+  plugin.json
+  skills/
+    shared-context/
+      SKILL.md
+```
+
+3. Register the plugin in `.github/plugin/marketplace.json`:
+
+```json
+{
+  "name": "org-agent-plugins",
+  "owner": { "name": "Example Org" },
+  "metadata": {
+    "description": "Organization Copilot agent plugins.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "org-context",
+      "description": "Shared organizational context lookup via Copilot Space and GitHub MCP.",
+      "source": "./plugins/org-context"
+    }
+  ]
+}
+```
+
+4. Declare the skills directory in `plugins/org-context/plugin.json`:
+
+```json
+{
+  "name": "org-context",
+  "description": "Shared organizational context lookup via Copilot Space and GitHub MCP.",
+  "version": "0.1.0",
+  "author": { "name": "Example Org" },
+  "skills": "skills/"
+}
+```
+
+5. **Install by default across your organization:** Configure your organization or enterprise Copilot plugin settings (or workstation bootstrap script) so `org-context@org-agent-plugins` is enabled by default for all members. Users can also install or update it manually with Copilot CLI:
+
+```bash
+copilot plugin marketplace add <ORG>/agent-plugins
+copilot plugin install org-context@org-agent-plugins
+```
+
+6. Make sure users have the GitHub MCP server enabled so agents can call `get_copilot_space`, `get_file_contents`, and `search_code`.
+
+### Alternative: repository-level install
+
+If you do not run an organization plugin marketplace yet, copy the customized `.github/skills/shared-context/SKILL.md` into each repository where agents need shared organizational context.
 
 ## Step 3: Verify the setup
 

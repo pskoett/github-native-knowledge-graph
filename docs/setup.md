@@ -34,7 +34,7 @@ Click **Use this template** on GitHub and clone your new repository.
 Follow [`docs/space-distribution.md`](space-distribution.md) to:
 1. Create an org-owned Copilot Space attached **only to the hub `index.md` files** (listed in [`docs/space/core-pages.json`](space/core-pages.json)) so pre-loaded token usage stays under 5%.
 2. Paste [`docs/space/instructions.md`](space/instructions.md) into the Space's **Instructions** field.
-3. Customize and distribute [`.github/skills/shared-context/SKILL.md`](../.github/skills/shared-context/SKILL.md) so colleagues' Copilot agents automatically know where to find the Space and how to fetch specific `wiki/` pages on demand via GitHub MCP.
+3. Customize [`.github/skills/shared-context/SKILL.md`](../.github/skills/shared-context/SKILL.md) and publish it in a GitHub organization Copilot plugin (preferably installed by default for all members) so colleagues' agents automatically know where to find the Space and fetch specific `wiki/` pages on demand via GitHub MCP. See [`docs/space-distribution.md`](space-distribution.md#step-2-distribute-the-shared-context-skill-via-an-org-plugin) for the plugin manifest layout and CLI commands.
 
 ### 5. Replace the Example Org example data
 
