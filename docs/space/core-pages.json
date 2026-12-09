@@ -1,14 +1,15 @@
 {
-  "description": "High-value entry pages to attach individually in a GitHub Copilot Space if your client drops folder-level repository sources. Do not pin AGENTS.md, skills/, or wiki/log.md as individual files so context budget goes to durable shared-context pages.",
+  "description": "Index-only hub files to attach in the GitHub Copilot Space to keep pre-loaded token overhead under 5%. Agents using .github/skills/shared-context/SKILL.md orient from these hubs and fetch leaf wiki/ pages on demand. Do not pin AGENTS.md, .github/skills/, or wiki/log.md.",
   "pages": [
     "wiki/index.md",
-    "wiki/organization/strategy.md",
-    "wiki/organization/operating-model.md",
-    "wiki/policies/source-authority.md",
     "wiki/domains/index.md",
     "wiki/products/index.md",
     "wiki/teams/index.md",
-    "wiki/people/index.md",
-    "wiki/initiatives/index.md"
+    "wiki/people/index.md"
+  ],
+  "optionalAnchorPages": [
+    "wiki/organization/strategy.md",
+    "wiki/organization/operating-model.md",
+    "wiki/policies/source-authority.md"
   ]
 }

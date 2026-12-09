@@ -4,7 +4,7 @@ A GitHub-native template for shared organizational context, using **zero externa
 
 - **Store & graph:** Versioned Markdown with typed YAML frontmatter and `[[wikilinks]]` under `wiki/`, backed by append-only source captures under `raw/`.
 - **Visual explorer:** Interactive graph website automatically built and published to **GitHub Pages** (`deploy-pages.yml`).
-- **Conversational Q&A:** Read-only **GitHub Copilot Space** pointed at `wiki/`, so colleagues and agents can query shared context without cloning the repo.
+- **Conversational Q&A:** Read-only **GitHub Copilot Space** (index-only hub files, `<5%` context budget) paired with the **[`shared-context` skill](.github/skills/shared-context/SKILL.md)** so colleagues and agents automatically find the Space and fetch exact `wiki/` pages on demand without cloning the repo.
 - **Automated intake & maintenance:** **GitHub Agentic Workflows (`gh aw`)** for GitHub Issue intake, PR source judging, scheduled maintenance, and weekly health/usefulness evaluations.
 - **Optional external MCP connectors:** Copy-paste presets (`docs/mcp-presets/`) for Atlassian (Jira/Confluence), Slack, and DX so Copilot and `gh aw` can verify claims against your live systems of record.
 
@@ -16,7 +16,7 @@ Ships with a complete fictional **Example Org** graph so the GitHub Pages UI, CL
 
 1. Click **Use this template** to create your repository.
 2. **Enable GitHub Pages:** Open **Settings -> Pages** and set **Source** to **GitHub Actions**. Push to `main` (or trigger `Deploy knowledge graph to GitHub Pages`) to publish your interactive graph UI.
-3. **Create a GitHub Copilot Space:** Create an org-owned Copilot Space, attach only the **`wiki/` folder** of your repo, and paste [`docs/space/instructions.md`](docs/space/instructions.md) into the Space instructions. See [`docs/space-distribution.md`](docs/space-distribution.md) for permissions and the IDE/desktop fallback list.
+3. **Create a GitHub Copilot Space & distribute the `shared-context` skill:** Create an org-owned Copilot Space attached only to the hub `index.md` files (keeping token overhead under 5%), paste [`docs/space/instructions.md`](docs/space/instructions.md), and customize [`.github/skills/shared-context/SKILL.md`](.github/skills/shared-context/SKILL.md) so agents know where to look for shared context. See [`docs/space-distribution.md`](docs/space-distribution.md) for screenshots, architecture, and reasoning.
 4. **Customize branding & reset example data (when ready):**
    - Update `site.title` and `site.eyebrow` in [`context-maintenance.config.json`](context-maintenance.config.json).
    - Update the **Organization Source Hierarchy** in [`AGENTS.md`](AGENTS.md).

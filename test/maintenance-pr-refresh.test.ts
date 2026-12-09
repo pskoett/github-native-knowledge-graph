@@ -85,6 +85,21 @@ test('refresh-maintenance-prs workflow has checks:read and GH_AW_CI_TRIGGER_TOKE
     const source = readFileSync(join(process.cwd(), `.github/workflows/${wf}.md`), 'utf8');
     assert.ok(source.includes('.github/skills/gh-aw-operations/SKILL.md'), `${wf}.md must load gh-aw-operations`);
   }
+
+  const sharedContextSkill = readFileSync(
+    join(process.cwd(), '.github/skills/shared-context/SKILL.md'),
+    'utf8'
+  );
+  assert.match(sharedContextSkill, /^---\nname: shared-context\ndescription:/);
+  assert.ok(sharedContextSkill.includes('get_copilot_space'));
+  assert.ok(sharedContextSkill.includes('get_file_contents'));
+
+  const corePages = JSON.parse(
+    readFileSync(join(process.cwd(), 'docs/space/core-pages.json'), 'utf8')
+  ) as { pages: string[]; optionalAnchorPages: string[] };
+  for (const page of [...corePages.pages, ...corePages.optionalAnchorPages]) {
+    assert.ok(readFileSync(join(process.cwd(), page), 'utf8').length > 0, `Core Space page must exist: ${page}`);
+  }
 });
 
 test('content-only path guard, review blocking, closing issue extraction, and additive log merge work', () => {
