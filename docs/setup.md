@@ -46,10 +46,11 @@ npm run init -- --reset
 ```
 
 Then:
-1. Update the **Organization Source Hierarchy** in [`AGENTS.md`](../AGENTS.md).
-2. Fill in your domains, teams, products, strategy, and raw provenance under `wiki/` and `raw/`.
-3. Update `.evals/context-frame.json` and `docs/space/core-pages.json` to reference your new page IDs.
-4. Run `npm run lint && npm run context:decay -- --check && npm run context:eval -- --check`.
+1. Reshape the starter folders and `kind` types if needed (for example, changing `domains` to `departments` or adding new kinds; see [`docs/wiki-maintenance.md`](wiki-maintenance.md#customizing-context-kinds-and-areas)).
+2. Update the **Organization Source Hierarchy** in [`AGENTS.md`](../AGENTS.md).
+3. Fill in your organization's pages and raw provenance under `wiki/` and `raw/`.
+4. Update `.evals/context-frame.json` and `docs/space/core-pages.json` to reference your new page IDs and hub paths.
+5. Run `npm run lint && npm run context:decay -- --check && npm run context:eval -- --check`.
 
 ---
 

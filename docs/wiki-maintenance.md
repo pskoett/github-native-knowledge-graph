@@ -32,7 +32,22 @@ products:
 - **Typed frontmatter relations** (`domains`, `products`, `teams`, `initiatives`, `okrs`, `roadmaps`, `assumptions`, `experiments`, `decisions`, `supports_goal`, `depends_on`, `related_to`, `evidence`) generate solid structural edges in the graph.
 - **`[[wikilinks]]`** in Markdown bodies generate navigational edges (toggleable with **Clean view** in the web explorer).
 
-## Indexing & Hygiene Checklist
+## Customizing context kinds and areas
+
+The starter folders and node kinds (`domains`, `strategy`, `products`, `teams`, `people`, `initiatives`, `okrs`, `assumptions`, `experiments`, `decisions`, `policies`) are examples from a product-technology setup. You can mold the model to fit how your organization works:
+
+- **Rename areas to match your vocabulary:** For example, replace `domains` with `departments`, `tribes`, `business-units`, or `capabilities`, or replace `okrs` with `goals` or `quarterly-priorities`.
+- **Drop what you do not use:** If you do not track `assumptions` or `experiments`, remove those folders and hubs.
+- **Add new kinds:** Add folders and `kind` values for things your teams care about, such as `service`, `customer`, `regulation`, `vendor`, `program`, or `adr`.
+
+To change or add a kind cleanly:
+
+1. Create or rename the folder and hub `index.md` under `wiki/` (and update `templates/bootstrap/` if you want `npm run init -- --reset` to scaffold the same layout).
+2. Add any new `NodeKind` or `RelationType` values in `src/context-engine.ts` so TypeScript checks and typed frontmatter relations recognize them.
+3. *(Optional)* Give new kinds a custom shape, color, and weight in `KIND_STYLES` in `web/src/lib/graph-visual.ts` (unlisted kinds automatically use `FALLBACK_KIND_STYLE`).
+4. Update `AGENTS.md`, `docs/space/core-pages.json` (plus your Copilot Space sources), and `.evals/context-frame.json` to match your new hub paths and kinds, then run `npm run lint && npm test && npm run build:pages`.
+
+## Indexing and hygiene checklist
 
 1. Keep one page per durable object; edit existing pages instead of creating duplicates.
 2. Add dated source captures under `raw/` and cite them in `sources:`.
