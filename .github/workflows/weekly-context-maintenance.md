@@ -10,6 +10,7 @@ permissions:
 
 engine:
   id: copilot
+  model: router
   env:
     COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_API_KEY }}
 

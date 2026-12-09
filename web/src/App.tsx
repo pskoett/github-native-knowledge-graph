@@ -889,7 +889,7 @@ export function App() {
                   id="context-search"
                   value={searchInput}
                   onChange={(event) => setSearchInput(event.target.value)}
-                  placeholder="Search pages, teams, owners…"
+                  placeholder="Search pages, teams…"
                   autoComplete="off"
                 />
                 {searchInput && (

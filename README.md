@@ -7,12 +7,14 @@ Most companies scatter organizational context across slide decks, wikis, issue t
 GitHub-Native Knowledge Graph solves both problems with nothing to host. Everything runs natively on GitHub with no servers, no databases, and no custom MCP server to deploy or maintain:
 
 - **One navigable map for people:** Versioned Markdown files with YAML frontmatter and `[[wikilinks]]` under `wiki/` build into an interactive graph explorer on GitHub Pages, with a "Suggest update" button on every page.
-- **Fast, low-token grounding for AI agents (built-in MCP):** A read-only GitHub Copilot Space holds only the hub `index.md` files (under 5% of the context window). Because the GitHub Copilot app and GitHub MCP server already include the Space and repository tools natively (`get_copilot_space`, `get_file_contents`, `search_code`), there is no custom MCP server to host. The [`shared-context` skill](.github/skills/shared-context/SKILL.md), distributed through a GitHub organization plugin that is preferably installed by default, tells agents where the Space and repository live so they fetch only the exact `wiki/` pages they need across every repository.
+- **Fast, low-token grounding for AI agents (built-in MCP):** A read-only GitHub Copilot Space holds only the hub `index.md` files (under 5% of the context window). Because the GitHub Copilot app and GitHub MCP server already include Space and repository tools natively (`get_copilot_space`, `get_file_contents`, `search_code`), there is no custom MCP server to host. Distribute the [`shared-context` skill](.github/skills/shared-context/SKILL.md) via a GitHub org Copilot plugin (preferably installed by default) so agents across every repository find the Space and fetch only the exact `wiki/` pages they need.
 - **Automated upkeep instead of stale pages:** Scheduled GitHub Agentic Workflows (`gh aw`) read your live systems through read-only MCP servers, save provenance captures under `raw/`, and open small PRs into `wiki/`. A separate `pr-context-judge` workflow checks every factual change against the cited sources, approves clean PRs for squash-merge, and holds conflicts or missing evidence for a human.
 - **Moldable to your organization:** The starter areas and node kinds (`domains`, `strategy`, `products`, `teams`, `OKRs`, `initiatives`, `assumptions`, `decisions`) are examples, not a fixed schema. Rename `domains` to `departments`, `tribes`, or `business units`, drop areas you do not use, or add your own kinds (such as `service`, `customer`, `regulation`, or `adr`).
 - **Works with your existing stack:** The MCP presets under [`docs/mcp-presets/`](docs/mcp-presets/README.md) (Atlassian, Slack, DX) are examples. Add or swap in whichever read-only MCP servers connect to your organization's tools, such as Linear, Notion, Backstage, ServiceNow, SharePoint, Google Workspace, or an internal catalog.
 
 Try the interactive **Example Org** starter right away in the [live GitHub Pages demo](https://pskoett.github.io/github-native-knowledge-graph/). The repository includes all 28 Example Org pages so the graph explorer, CLI, decay scanner, evals, and Copilot Space work on day one.
+
+![Interactive Example Org knowledge graph on GitHub Pages](docs/images/graph-explorer-preview.png)
 
 ![How the index-only Copilot Space and shared-context skill work together](docs/images/space-retrieval-architecture.svg)
 
@@ -31,12 +33,13 @@ Internal wikis go stale when every edit depends on manual upkeep. In this templa
 
 1. Click **Use this template** to create your repository.
 2. **Enable GitHub Pages:** Open **Settings -> Pages**, set **Source** to **GitHub Actions**, and run `Deploy knowledge graph to GitHub Pages`.
-3. **Set up the Copilot Space and distribute the `shared-context` skill:** Create an org-owned Copilot Space with only the hub `index.md` files attached (under 5% token overhead), paste [`docs/space/instructions.md`](docs/space/instructions.md), and publish [`.github/skills/shared-context/SKILL.md`](.github/skills/shared-context/SKILL.md) in a GitHub org Copilot plugin (preferably installed by default so every colleague's agent finds shared context automatically across all repos). See [`docs/space-distribution.md`](docs/space-distribution.md) for screenshots, plugin layout, and reasoning.
-4. **Customize branding, context kinds, and starter data:**
+3. **If you are stopping at Tier 1 for now:** Open the **Actions** tab and disable the four `gh aw` workflows (`Issue context intake`, `PR context judge`, `Weekly context maintenance`, `Weekly context evaluation`) so scheduled runs do not fail without `COPILOT_API_KEY`.
+4. **Set up the Copilot Space and distribute the `shared-context` skill:** Create an org-owned Copilot Space with only the hub `index.md` files attached (under 5% token overhead), paste [`docs/space/instructions.md`](docs/space/instructions.md), and publish [`.github/skills/shared-context/SKILL.md`](.github/skills/shared-context/SKILL.md) in a GitHub org Copilot plugin (preferably installed by default so every colleague's agent finds shared context automatically across all repos). See [`docs/space-distribution.md`](docs/space-distribution.md) for screenshots, plugin layout, and reasoning.
+5. **Customize branding, context kinds, and starter data:**
    - Update `site.title` and `site.eyebrow` in [`context-maintenance.config.json`](context-maintenance.config.json).
    - Reshape the starter folders and `kind` values to match how your organization is structured (for example, changing `domains` to `departments` or adding custom kinds; see [`docs/wiki-maintenance.md`](docs/wiki-maintenance.md#customizing-context-kinds-and-areas)).
    - Update the **Organization Source Hierarchy** in [`AGENTS.md`](AGENTS.md) to name your systems of record.
-   - Replace the Example Org starter pages with blank templates:
+   - Replace the Example Org starter pages with blank templates (then update [`.evals/context-frame.json`](.evals/context-frame.json) to match your new page IDs before running `npm run context:eval`):
      ```bash
      npm install
      npm run init -- --reset
@@ -87,6 +90,8 @@ LICENSE                         MIT license
 ```
 
 ## Local CLI commands
+
+Requires Node.js 24+ (see `.nvmrc`).
 
 ```bash
 npm install

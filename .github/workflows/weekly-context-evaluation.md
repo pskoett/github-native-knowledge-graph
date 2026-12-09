@@ -9,6 +9,7 @@ permissions:
 
 engine:
   id: copilot
+  model: router/robust
   env:
     CONTEXT_EVAL_OUTPUT_DIR: ${{ runner.temp }}/gh-aw/safeoutputs/upload-artifacts/context-evaluation
     CONTEXT_EVAL_DECAY_FILE: ${{ runner.temp }}/gh-aw/context-evaluation-decay.json

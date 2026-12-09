@@ -321,12 +321,9 @@ export function GraphCanvas({
     },
     [controlledLayoutMode, onLayoutModeChange]
   );
-  // The key is worth its space on a roomy canvas, but on a small stage it would
-  // cover the map it explains, so it starts collapsed there.
-  const [legendOpen, setLegendOpen] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    return window.innerWidth >= 1100 && window.innerHeight >= 700;
-  });
+  // Start collapsed so the legend pill stays one click away without covering
+  // lower-left nodes and labels on typical laptop viewports.
+  const [legendOpen, setLegendOpen] = useState(false);
   const [highlightKind, setHighlightKind] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   /**
