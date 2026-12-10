@@ -14,6 +14,7 @@ on:
       - main
       - "context-intake/**"
       - "maintenance/**"
+      - "context-maintenance/**"
   schedule:
     - cron: '47 6 * * *'
   workflow_dispatch: {}

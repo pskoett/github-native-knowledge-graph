@@ -1,15 +1,23 @@
 import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { promisify } from 'node:util';
 import {
+  classifyAutomatedPull,
   extractClosingIssueNumbers,
   hasBlockingChangesRequested,
   isContentOnlyContextFile,
+  isHeldForHumanReview,
   mergeMaintenanceLog,
   parseJudgeVerdict,
   resolvePushToken
 } from '../src/maintenance-pr-refresh.js';
+
+const execFileAsync = promisify(execFile);
 
 const sha = 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2';
 
@@ -69,6 +77,7 @@ test('refresh-maintenance-prs workflow has checks:read and GH_AW_CI_TRIGGER_TOKE
   );
   assert.ok(workflow.includes('checks: read'));
   assert.ok(workflow.includes('"maintenance/**"'));
+  assert.ok(workflow.includes('"context-maintenance/**"'));
   assert.ok(workflow.includes('GH_AW_CI_TRIGGER_TOKEN: ${{ secrets.GH_AW_CI_TRIGGER_TOKEN }}'));
   assert.ok(workflow.includes('persist-credentials: false'));
   assert.ok(!workflow.includes('pull_request_target'));
@@ -135,4 +144,89 @@ test('content-only path guard, review blocking, closing issue extraction, and ad
   assert.ok(merged.includes(headEntry));
   assert.ok(merged.includes(mainEntry));
   assert.ok(merged.includes(baseEntry));
+});
+
+test('held PRs are detected, legacy context-maintenance branches are classified, and judge filter skips merge-refresh synchronize', async () => {
+  const repo = 'example/knowledge-graph';
+  const pull = {
+    number: 7,
+    state: 'open',
+    body: '<!-- gh-aw-workflow-id: weekly-context-maintenance -->',
+    user: { login: 'github-actions[bot]' },
+    head: { sha, ref: 'context-maintenance/2026-12-08-example', repo: { full_name: repo } },
+    base: { ref: 'main' }
+  };
+  assert.equal(classifyAutomatedPull(pull, repo), 'maintenance');
+  assert.equal(isHeldForHumanReview({ labels: [] }), false);
+  assert.equal(isHeldForHumanReview({ labels: [{ name: 'judge:approved' }] }), false);
+  assert.equal(isHeldForHumanReview({ labels: [{ name: 'needs-human-review' }] }), true);
+  assert.equal(isHeldForHumanReview({ labels: [{ name: 'Needs-Human-Review' }] }), true);
+
+  const judge = readFileSync(join(process.cwd(), '.github/workflows/pr-context-judge.md'), 'utf8');
+  const filterMatch = judge.match(/        node --input-type=module <<'FILTER'\n([\s\S]*?)        FILTER\n/);
+  assert.ok(filterMatch, 'The PR judge pre-activation filter must be present');
+  const filterScript = filterMatch[1].replace(/^        /gm, '');
+
+  const commits: Record<string, { parents: Array<{ sha: string }>; commit: { message: string } }> = {
+    ['a'.repeat(40)]: {
+      parents: [{ sha: '1'.repeat(40) }, { sha: '2'.repeat(40) }],
+      commit: { message: 'Refresh automated maintenance proposal against main\n\nCombine log.' }
+    },
+    ['c'.repeat(40)]: {
+      parents: [{ sha: '1'.repeat(40) }],
+      commit: { message: 'fix: address human review feedback' }
+    }
+  };
+  const server = createServer((req, res) => {
+    const reqSha = (req.url ?? '').split('/').pop() ?? '';
+    const payload = commits[reqSha];
+    res.writeHead(payload ? 200 : 404, { 'content-type': 'application/json' });
+    res.end(JSON.stringify(payload ?? { message: 'Not Found' }));
+  });
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  assert.ok(address && typeof address === 'object');
+  const apiUrl = `http://127.0.0.1:${address.port}`;
+
+  const runFilter = async (env: Record<string, string>) => {
+    const dir = mkdtempSync(join(tmpdir(), 'kg-judge-filter-'));
+    const outFile = join(dir, 'github_output');
+    writeFileSync(outFile, '');
+    try {
+      await execFileAsync(process.execPath, ['--input-type=module', '-e', filterScript], {
+        encoding: 'utf8',
+        env: { ...process.env, GITHUB_OUTPUT: outFile, GITHUB_API_URL: apiUrl, GITHUB_REPOSITORY: repo, GH_TOKEN: 'test-token', ...env }
+      });
+      return readFileSync(outFile, 'utf8').trim();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+
+  try {
+    assert.equal(
+      await runFilter({
+        EVENT_NAME: 'pull_request',
+        EVENT_ACTION: 'synchronize',
+        PR_DRAFT: 'false',
+        PR_HEAD_REF: 'maintenance/example',
+        PR_HEAD_SHA: 'a'.repeat(40),
+        PR_LABELS: '["needs-human-review"]'
+      }),
+      'should_run=false'
+    );
+    assert.equal(
+      await runFilter({
+        EVENT_NAME: 'pull_request',
+        EVENT_ACTION: 'synchronize',
+        PR_DRAFT: 'false',
+        PR_HEAD_REF: 'maintenance/example',
+        PR_HEAD_SHA: 'c'.repeat(40),
+        PR_LABELS: '["needs-human-review"]'
+      }),
+      'should_run=true'
+    );
+  } finally {
+    await new Promise<void>(resolve => server.close(() => resolve()));
+  }
 });

@@ -241,7 +241,7 @@ export function classifyAutomatedPull(pr: Pull, repo: string): AutomatedPullKind
     return null;
   }
   const body = pr.body ?? '';
-  if (/^maintenance\/[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(pr.head.ref)
+  if (/^(?:context-)?maintenance\/[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(pr.head.ref)
     && body.includes('<!-- gh-aw-workflow-id: weekly-context-maintenance -->')) {
     return 'maintenance';
   }
@@ -250,6 +250,10 @@ export function classifyAutomatedPull(pr: Pull, repo: string): AutomatedPullKind
     return 'intake';
   }
   return null;
+}
+
+export function isHeldForHumanReview(pr: Pick<Pull, 'labels'>): boolean {
+  return (pr.labels ?? []).some(label => label.name.toLowerCase() === 'needs-human-review');
 }
 
 function api<T>(repo: string, path: string): T {
@@ -371,6 +375,10 @@ export async function refreshMaintenancePulls(repo: string, apply: boolean): Pro
   let complete = true;
   const refreshed = new Set<number>();
   for (const { pr, kind } of eligible) {
+    if (isHeldForHumanReview(pr)) {
+      console.log(`#${pr.number} (${kind}): skipped refresh (held for human review)`);
+      continue;
+    }
     const root = mkdtempSync(join(tmpdir(), 'kg-maintenance-refresh-'));
     try {
       git(root, ['init', '--quiet']);

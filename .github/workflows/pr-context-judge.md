@@ -22,9 +22,13 @@ on:
       id: pr_filter
       env:
         EVENT_NAME: ${{ github.event_name }}
+        EVENT_ACTION: ${{ github.event.action }}
         INPUT_PR_NUMBER: ${{ github.event.inputs.pr_number }}
         PR_DRAFT: ${{ github.event.pull_request.draft }}
         PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        GH_TOKEN: ${{ github.token }}
       run: |
         node --input-type=module <<'FILTER'
         import { appendFileSync } from 'node:fs';
@@ -50,6 +54,35 @@ on:
         if (headRef.startsWith('context-intake/')) {
           emit(false, `Skipping inbox-only intake PR (${headRef}).`);
           process.exit(0);
+        }
+        const labels = JSON.parse(process.env.PR_LABELS || '[]');
+        const heldForHuman = Array.isArray(labels) && labels.some(label => String(label).toLowerCase() === 'needs-human-review');
+        if (heldForHuman && process.env.EVENT_ACTION === 'synchronize') {
+          const repo = (process.env.GITHUB_REPOSITORY || '').trim();
+          const headSha = (process.env.PR_HEAD_SHA || '').trim();
+          const token = (process.env.GH_TOKEN || '').trim();
+          const apiBase = (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/+$/, '');
+          let isMainMergeRefresh = false;
+          if (repo && /^[0-9a-f]{40}$/i.test(headSha) && token) {
+            try {
+              const res = await fetch(`${apiBase}/repos/${repo}/commits/${headSha}`, {
+                headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+                signal: AbortSignal.timeout(15000)
+              });
+              if (res.ok) {
+                const commit = await res.json();
+                const subject = (commit?.commit?.message || '').split('\n')[0].trim();
+                const parentCount = Array.isArray(commit?.parents) ? commit.parents.length : 0;
+                isMainMergeRefresh = parentCount > 1 && (/^Refresh automated /i.test(subject) || /^Merge branch ['"]?main['"]?/i.test(subject));
+              }
+            } catch {
+              // Fall through if commit inspection fails so human fixes are not silently skipped.
+            }
+          }
+          if (isMainMergeRefresh) {
+            emit(false, `Skipping PR (${headRef}): held for human review and head ${headSha.slice(0, 7)} is only a merge refresh from main.`);
+            process.exit(0);
+          }
         }
         emit(true, `Admitting PR (${headRef}) for shared-context judge evaluation.`);
         FILTER
