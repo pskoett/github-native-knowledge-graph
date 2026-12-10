@@ -131,10 +131,10 @@ tools:
     toolsets: [repos, issues, pull_requests]
     read-only: true
     # Public repos default to min-integrity: approved, and the gateway tags PR diffs below that,
-    # so the judge could not read the PR it is judging. Scope to this repo and read the diff as
-    # untrusted evidence. Who can trigger the judge (roles above), read-only tools and
-    # safe-outputs still limit what it can do.
-    allowed-repos: [pskoett/github-native-knowledge-graph]
+    # so the judge could not read the PR it is judging. Read the diff as untrusted evidence.
+    # Do not set allowed-repos: it labels everything read as private, which then blocks the
+    # verdict comment on this public repo. The job token only reaches this repo anyway, and who
+    # can trigger the judge (roles above), read-only tools and safe-outputs still limit it.
     min-integrity: none
   bash:
     - "node *"
