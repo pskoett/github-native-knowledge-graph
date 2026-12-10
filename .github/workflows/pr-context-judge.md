@@ -130,6 +130,12 @@ tools:
   github:
     toolsets: [repos, issues, pull_requests]
     read-only: true
+    # Public repos default to min-integrity: approved, and the gateway tags PR diffs below that,
+    # so the judge could not read the PR it is judging. Scope to this repo and read the diff as
+    # untrusted evidence. Who can trigger the judge (roles above), read-only tools and
+    # safe-outputs still limit what it can do.
+    allowed-repos: [pskoett/github-native-knowledge-graph]
+    min-integrity: none
   bash:
     - "node *"
     - "git status *"
