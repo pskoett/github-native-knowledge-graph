@@ -76,8 +76,9 @@ test('refresh-maintenance-prs workflow has checks:read and GH_AW_CI_TRIGGER_TOKE
     'utf8'
   );
   assert.ok(workflow.includes('checks: read'));
-  assert.ok(workflow.includes('"maintenance/**"'));
-  assert.ok(workflow.includes('"context-maintenance/**"'));
+  // Judge runs on any PR branch must wake the merge step; the script decides what merges.
+  assert.ok(workflow.includes('"PR context judge"'));
+  assert.doesNotMatch(workflow.split('schedule:')[0].split('workflow_run:')[1], /branches:/);
   assert.ok(workflow.includes('GH_AW_CI_TRIGGER_TOKEN: ${{ secrets.GH_AW_CI_TRIGGER_TOKEN }}'));
   assert.ok(workflow.includes('persist-credentials: false'));
   assert.ok(!workflow.includes('pull_request_target'));

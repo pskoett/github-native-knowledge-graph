@@ -9,12 +9,9 @@ on:
       - "Issue context intake"
       - "PR context judge"
       - "Context check"
+    # No branch filter: a judge run on any PR branch must wake the merge step. The script
+    # itself only merges judge-approved, content-only PRs whose checks passed.
     types: [completed]
-    branches:
-      - main
-      - "context-intake/**"
-      - "maintenance/**"
-      - "context-maintenance/**"
   schedule:
     - cron: '47 6 * * *'
   workflow_dispatch: {}
