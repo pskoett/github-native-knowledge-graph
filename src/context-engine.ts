@@ -159,6 +159,12 @@ export interface GraphEdge {
   };
 }
 
+export interface EdgeCounts {
+  total: number;
+  typedRelations: number;
+  wikilinks: number;
+}
+
 export interface GraphProjection {
   schemaVersion: 4;
   revision: {
@@ -172,6 +178,8 @@ export interface GraphProjection {
   counts: {
     nodes: number;
     edges: number;
+    typedRelations: number;
+    wikilinks: number;
   };
   facets: {
     kinds: string[];
@@ -229,6 +237,7 @@ export interface IndexedContext {
   logPage: string;
   summary: {
     counts: Record<string, number>;
+    edges: EdgeCounts;
     scopes: Record<string, number>;
     navigation: NavigationSummary;
     domainHubs: SummaryNode[];
@@ -490,6 +499,23 @@ function summarizeScopes(nodes: ContextNode[]): Record<string, number> {
   return counts;
 }
 
+export function countEdgesByType(edges: ReadonlyArray<{ relation: RelationType }>): EdgeCounts {
+  let typedRelations = 0;
+  let wikilinks = 0;
+  for (const edge of edges) {
+    if (edge.relation === 'wikilink') {
+      wikilinks += 1;
+    } else {
+      typedRelations += 1;
+    }
+  }
+  return {
+    total: edges.length,
+    typedRelations,
+    wikilinks
+  };
+}
+
 function isStale(node: ContextNode, now = new Date()): boolean {
   if (!node.reviewBy) return false;
   const reviewDate = new Date(node.reviewBy);
@@ -702,6 +728,7 @@ export function indexContext(rootDir = process.cwd()): IndexedContext {
     logPage: `${WIKI_DIR_NAME}/log.md`,
     summary: {
       counts: summarizeCounts(nodes),
+      edges: countEdgesByType(edges),
       scopes: summarizeScopes(nodes),
       navigation: {
         indexPage: `${WIKI_DIR_NAME}/index.md`,
@@ -939,6 +966,7 @@ export function buildGraphProjection(
     });
   }
   edges.sort(graphEdgeSort);
+  const edgeCounts = countEdgesByType(edges);
 
   return {
     schemaVersion: 4,
@@ -952,7 +980,9 @@ export function buildGraphProjection(
     },
     counts: {
       nodes: nodes.length,
-      edges: edges.length
+      edges: edgeCounts.total,
+      typedRelations: edgeCounts.typedRelations,
+      wikilinks: edgeCounts.wikilinks
     },
     facets: {
       kinds: sortedFacet(nodes.map((node) => node.kind)),

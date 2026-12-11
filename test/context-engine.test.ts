@@ -35,7 +35,38 @@ test('queryNodes and graph projection resolve Example Org teams, domains, and re
   const graph = buildGraphProjection(indexed, { commitSha: 'abc12345' });
   assert.equal(graph.counts.nodes, indexed.nodes.length);
   assert.ok(graph.counts.edges > 0);
+  assert.ok(graph.counts.typedRelations > 0);
+  assert.ok(graph.counts.wikilinks > 0);
+  assert.equal(graph.counts.typedRelations + graph.counts.wikilinks, graph.counts.edges);
+  assert.equal(
+    indexed.summary.edges.typedRelations + indexed.summary.edges.wikilinks,
+    indexed.summary.edges.total
+  );
   assert.ok(graph.edges.some((edge) => edge.from === 'team_checkout-team' && edge.to === 'product_customer-web'));
+});
+
+test('compiled dist CLI summary reports typed relations and wiki links separately', () => {
+  const compiledCli = join(REPO_ROOT, 'dist', 'src', 'cli.js');
+  assert.equal(existsSync(compiledCli), true, 'Expected dist/src/cli.js to be built before running tests');
+
+  const indexed = indexContext(REPO_ROOT);
+  const textOut = execFileSync(process.execPath, [compiledCli, 'summary', REPO_ROOT], {
+    encoding: 'utf8'
+  });
+  assert.match(
+    textOut,
+    new RegExp(
+      `Edges: ${indexed.summary.edges.total} \\(${indexed.summary.edges.typedRelations} typed relations, ${indexed.summary.edges.wikilinks} wiki links\\)`
+    )
+  );
+
+  const jsonOut = execFileSync(process.execPath, [compiledCli, 'summary', REPO_ROOT, '--json'], {
+    encoding: 'utf8'
+  });
+  const parsed = JSON.parse(jsonOut) as {
+    edges: { total: number; typedRelations: number; wikilinks: number };
+  };
+  assert.deepEqual(parsed.edges, indexed.summary.edges);
 });
 
 test('initContext scaffolds a clean blank starter that passes lint', () => {

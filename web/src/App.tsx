@@ -37,6 +37,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import {
   countOverdueNodes,
+  formatGraphHeaderSummary,
   getReviewFreshness,
   githubSourceUrl,
   isNavigationHubKind,
@@ -1123,7 +1124,7 @@ export function App() {
                 <div className="min-w-0">
                   <p className="section-kicker">Context map</p>
                   <p className="truncate text-sm text-muted-foreground">
-                    {visible.nodes.length} nodes · {visible.edges.length} source-backed relations
+                    {formatGraphHeaderSummary(visible.nodes.length, visible.edges)}
                   </p>
                 </div>
               </div>

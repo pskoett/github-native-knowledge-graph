@@ -51,6 +51,8 @@ export interface StaticExportResult {
   outDir: string;
   nodeCount: number;
   edgeCount: number;
+  typedRelationCount: number;
+  wikilinkCount: number;
   pageCount: number;
 }
 
@@ -95,6 +97,8 @@ export function exportStaticGraphData(options: {
     outDir,
     nodeCount: service.graph.counts.nodes,
     edgeCount: service.graph.counts.edges,
+    typedRelationCount: service.graph.counts.typedRelations,
+    wikilinkCount: service.graph.counts.wikilinks,
     pageCount
   };
 }
@@ -126,6 +130,6 @@ if (isMainModule()) {
   const { rootDir, outDir } = parseCliArgs(process.argv.slice(2));
   const result = exportStaticGraphData({ rootDir, outDir });
   console.log(
-    `Exported static graph (${result.nodeCount} nodes, ${result.edgeCount} edges, ${result.pageCount} pages) to ${result.outDir}`,
+    `Exported static graph (${result.nodeCount} nodes, ${result.edgeCount} edges (${result.typedRelationCount} typed relations, ${result.wikilinkCount} wiki links), ${result.pageCount} pages) to ${result.outDir}`,
   );
 }

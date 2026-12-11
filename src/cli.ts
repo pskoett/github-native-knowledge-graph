@@ -74,6 +74,9 @@ function formatSummary(indexed: IndexedContext): string {
     `Navigation hubs: ${indexed.summary.navigation.domainHub}, ${indexed.summary.navigation.productHub}, ${indexed.summary.navigation.teamHub}, ${indexed.summary.navigation.peopleHub}`,
   );
   lines.push(`Nodes: ${indexed.summary.counts.nodes}`);
+  lines.push(
+    `Edges: ${indexed.summary.edges.total} (${indexed.summary.edges.typedRelations} typed relations, ${indexed.summary.edges.wikilinks} wiki links)`,
+  );
   lines.push(`Kinds: ${Object.entries(indexed.summary.counts)
     .filter(([key]) => !['files', 'nodes'].includes(key))
     .map(([key, value]) => `${key}=${value}`)

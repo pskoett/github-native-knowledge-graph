@@ -47,6 +47,46 @@ export function countOverdueNodes(nodes: GraphNode[], todayIso = todayIsoDate())
   return count;
 }
 
+export interface VisibleEdgeCounts {
+  total: number;
+  typedRelations: number;
+  wikilinks: number;
+}
+
+export function countVisibleEdges(
+  edges: ReadonlyArray<Pick<GraphEdge, 'relation'>>
+): VisibleEdgeCounts {
+  let typedRelations = 0;
+  let wikilinks = 0;
+  for (const edge of edges) {
+    if (edge.relation === 'wikilink') {
+      wikilinks += 1;
+    } else {
+      typedRelations += 1;
+    }
+  }
+  return {
+    total: edges.length,
+    typedRelations,
+    wikilinks
+  };
+}
+
+export function formatGraphHeaderSummary(
+  nodeCount: number,
+  edges: ReadonlyArray<Pick<GraphEdge, 'relation'>>
+): string {
+  const { typedRelations, wikilinks } = countVisibleEdges(edges);
+  const parts = [
+    `${nodeCount} ${nodeCount === 1 ? 'node' : 'nodes'}`,
+    `${typedRelations} ${typedRelations === 1 ? 'typed relation' : 'typed relations'}`
+  ];
+  if (wikilinks > 0) {
+    parts.push(`${wikilinks} ${wikilinks === 1 ? 'wiki link' : 'wiki links'}`);
+  }
+  return parts.join(' · ');
+}
+
 function expandOneHop(
   seedIds: Set<string>,
   edges: GraphEdge[],

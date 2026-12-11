@@ -35,6 +35,8 @@ export interface GraphProjection {
   counts: {
     nodes: number;
     edges: number;
+    typedRelations: number;
+    wikilinks: number;
   };
   facets: {
     kinds: string[];

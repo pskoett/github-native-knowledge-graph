@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
 import {
+  countVisibleEdges,
+  formatGraphHeaderSummary,
   githubSourceUrl,
   lensNodeIds,
   suggestCorrectionUrl
@@ -82,4 +84,46 @@ test('githubSourceUrl and suggestCorrectionUrl build URLs dynamically from repos
   );
   const issueUrl = suggestCorrectionUrl(sampleNodes[2], 'acme/knowledge-graph');
   assert.ok(issueUrl?.startsWith('https://github.com/acme/knowledge-graph/issues/new?'));
+});
+
+test('formatGraphHeaderSummary separates typed relations from wiki links', () => {
+  const typedOnly: GraphEdge[] = [
+    sampleEdges[0],
+    {
+      id: 'e2',
+      from: 'assumption_stale',
+      to: 'domain_platform',
+      relation: 'domain',
+      source: { pageKey: 'assumptions/stale', path: 'wiki/assumptions/stale.md', field: 'domains' }
+    }
+  ];
+  const withWikilinks: GraphEdge[] = [
+    ...typedOnly,
+    {
+      id: 'e3',
+      from: 'okr_dev-portal',
+      to: 'assumption_stale',
+      relation: 'wikilink',
+      source: { pageKey: 'products/developer-portal/okr', path: 'wiki/products/developer-portal/okr.md', field: 'wikilinks' }
+    },
+    {
+      id: 'e4',
+      from: 'assumption_stale',
+      to: 'okr_dev-portal',
+      relation: 'wikilink',
+      source: { pageKey: 'assumptions/stale', path: 'wiki/assumptions/stale.md', field: 'wikilinks' }
+    }
+  ];
+
+  // Clean view on: wikilinks filtered out
+  assert.deepEqual(countVisibleEdges(typedOnly), { total: 2, typedRelations: 2, wikilinks: 0 });
+  assert.equal(formatGraphHeaderSummary(3, typedOnly), '3 nodes · 2 typed relations');
+
+  // Clean view off: typed relations and wiki links reported separately
+  assert.deepEqual(countVisibleEdges(withWikilinks), { total: 4, typedRelations: 2, wikilinks: 2 });
+  assert.equal(formatGraphHeaderSummary(3, withWikilinks), '3 nodes · 2 typed relations · 2 wiki links');
+
+  // Singular and empty edge cases
+  assert.equal(formatGraphHeaderSummary(1, [typedOnly[0], withWikilinks[2]]), '1 node · 1 typed relation · 1 wiki link');
+  assert.equal(formatGraphHeaderSummary(0, []), '0 nodes · 0 typed relations');
 });
