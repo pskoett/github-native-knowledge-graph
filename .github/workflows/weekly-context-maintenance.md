@@ -68,7 +68,10 @@ safe-outputs:
     title-prefix: "[context-maintenance] "
     fallback-as-issue: false
     auto-merge: true
-    protected-files: blocked
+    protected-files:
+      policy: blocked
+      exclude:
+        - ".learnings/"
     allowed-files:
       - "wiki/**"
       - "raw/context-maintenance/**"

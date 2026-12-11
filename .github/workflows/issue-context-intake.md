@@ -253,8 +253,8 @@ When the issue proposes a relevant shared-context addition or correction:
    - Run `node dist/src/cli.js lint` (0 errors required).
    - Run `git status --short` and `git diff --check`.
    - Confirm only the single new `inbox/issues/<date>-issue-<number>/submission.md`
-     file is staged and committed. Never edit `wiki/`, `raw/`, `AGENTS.md`, or
-     any code/workflow file.
+     file is staged and committed. Never edit `wiki/`, `raw/`, `.learnings/`,
+     `AGENTS.md`, or any code/workflow file.
    - Use an intake branch name such as `context-intake/issue-<number>`.
 5. Create one pull request via `create_pull_request`:
    - State `Refs #<number>` (never `Closes #<number>`, because merging the
